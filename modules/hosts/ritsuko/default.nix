@@ -52,12 +52,6 @@ in
         };
       };
 
-      zramSwap = {
-        enable = true;
-        algorithm = "zstd";
-        memoryPercent = 200;
-      };
-
       hardware = {
         sc0710.enable = true;
         cpu.amd.updateMicrocode = true;
