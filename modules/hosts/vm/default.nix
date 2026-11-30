@@ -21,6 +21,8 @@ in
 
   flake.nixosModules."${hostname}Configuration" =
     {
+      pkgs,
+      lib,
       ...
     }:
     {
@@ -37,8 +39,9 @@ in
       };
 
       boot = {
-        initrd.systemd.enable = true;
+        kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
         supportedFilesystems = [ "zfs" ];
+
         zfs = {
           forceImportRoot = true;
           devNodes = "/dev";

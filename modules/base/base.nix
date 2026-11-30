@@ -28,6 +28,12 @@
         fish.enable = true;
       };
 
+      zramSwap = {
+        enable = true;
+        algorithm = "zstd";
+        memoryPercent = 200;
+      };
+
       users.users = {
         root.hashedPasswordFile = config.sops.secrets.password.path;
         ${config.my.username} = {

@@ -79,12 +79,6 @@ in
         openssh.enable = true;
       };
 
-      zramSwap = {
-        enable = true;
-        algorithm = "zstd";
-        memoryPercent = 200;
-      };
-
       powerManagement = {
         enable = true;
         cpuFreqGovernor = "schedutil";
