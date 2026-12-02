@@ -150,6 +150,7 @@
       environment.systemPackages = with pkgs; [
         bc
         curl
+        dix
         dust
         gdu
         just
