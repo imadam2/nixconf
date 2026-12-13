@@ -15,13 +15,16 @@ in
       inputs.sc0710.nixosModules.default
       profileDesktop
       obs
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          discord
-          obs
-          profileDesktop
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            discord
+            obs
+            profileDesktop
+          ];
+        }
+      )
     ];
   };
 

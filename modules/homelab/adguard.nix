@@ -6,7 +6,7 @@ let
 in
 {
   flake.nixosModules.${service} =
-    { config, ... }:
+    { config, lib, ... }:
     let
       hl = config.homelab;
     in
@@ -19,7 +19,11 @@ in
           53
         ];
       };
+
       services = {
+        resolved.settings.Resolve = lib.mkForce {
+          DNSStubListener = false;
+        };
         ${service} = {
           enable = true;
           openFirewall = true;

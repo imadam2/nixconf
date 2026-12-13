@@ -28,7 +28,7 @@ in
           image = "ghcr.io/${serviceAlt}/${serviceAlt}:stable";
           extraOptions = [
             "--network=host"
-            "--device=/dev/ttyUSB0:/dev/ttyUSB0" # ## it *needs* the /dev/ttyACM0 device plugged in or else it will fail to start homeassistant
+            "--device=/dev/ttyUSB0:/dev/ttyUSB0"
           ];
         };
       };

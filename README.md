@@ -6,6 +6,7 @@
 
 | Host    | Description        |
 | ------- | ------------------ |
+| akeno   | ThinkCentre M710q  |
 | daru    | ThinkPad W520      |
 | glados  | i5-12500 NAS       |
 | kagura  | ThinkPad T480      |
@@ -33,6 +34,13 @@
 | Font         | IosevkaTerm      |
 
 ## homelab
+
+### akeno
+
+| Icon                                                                                               | Name         | Description   | Category |
+| -------------------------------------------------------------------------------------------------- | ------------ | ------------- | -------- |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home.svg' width=32 height=32> | AdGuard Home | DNS Adblocker | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/unbound.svg' width=32 height=32>      | Unbound      | DNS Resolver  | Services |
 
 ### kurisu
 

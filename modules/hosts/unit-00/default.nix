@@ -12,11 +12,14 @@ in
 
       profileDesktop
       profileLaptop
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          profileDesktop
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            profileDesktop
+          ];
+        }
+      )
     ];
   };
 

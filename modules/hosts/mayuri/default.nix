@@ -14,19 +14,23 @@ in
       self.nixosModules."${hostname}Disko"
 
       gaming
-      profileDesktop
       osu
+      profileDesktop
+      tailscale
       virtualization
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          discord
-          gaming
-          obs
-          osu
-          profileDesktop
-          zen
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            discord
+            gaming
+            obs
+            osu
+            profileDesktop
+            zen
+          ];
+        }
+      )
     ];
   };
 
@@ -40,7 +44,10 @@ in
 
       environment.systemPackages = with pkgs; [
         immich-machine-learning
+        v4l-utils
       ];
+
+      powerManagement.cpuFreqGovernor = "performance";
 
       networking = {
         hostName = "${hostname}";
@@ -54,10 +61,14 @@ in
         };
       };
 
-      powerManagement.cpuFreqGovernor = "performance";
-
       boot = {
         binfmt.emulatedSystems = [ "aarch64-linux" ];
+        kernelModules = [
+          "v4l2loopback"
+        ];
+        extraModulePackages = [
+          pkgs.linuxPackages_latest.v4l2loopback
+        ];
         kernelParams = [
           "amd_iommu=on"
           "iommu=pt"
@@ -71,11 +82,13 @@ in
         '';
       };
 
-      services.hardware.openrgb = {
-        enable = true;
-        package = pkgs.openrgb-with-all-plugins;
-        motherboard = "amd";
-        server.port = 6742;
+      services = {
+        hardware.openrgb = {
+          enable = true;
+          package = pkgs.openrgb-with-all-plugins;
+          motherboard = "amd";
+          server.port = 6742;
+        };
       };
 
       systemd.user.services.openrgb-blue-profile = {
@@ -94,14 +107,13 @@ in
           enable = true;
           enable32Bit = true;
           extraPackages = with pkgs; [
-            rocmPackages.clr.icd
-            mesa-demos
-
             ffmpeg-full
             libva
             libva-utils
             libva-vdpau-driver
             libvdpau-va-gl
+            mesa-demos
+            rocmPackages.clr.icd
           ];
           extraPackages32 = with pkgs.pkgsi686Linux; [
             libva

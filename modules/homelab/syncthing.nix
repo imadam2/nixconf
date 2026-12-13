@@ -23,45 +23,46 @@ in
         ];
       };
 
-      services.syncthing = {
-        enable = true;
-        user = hl.user;
-        dataDir = "${hl.appdataDir}/${service}";
-        configDir = "${hl.appdataDir}/${service}/config";
-        guiAddress = "${config.homelab.gladosIP}:${toString port}";
-        openDefaultPorts = true;
+      services = {
+        syncthing = {
+          enable = true;
+          user = hl.user;
+          dataDir = "${hl.appdataDir}/${service}";
+          configDir = "${hl.appdataDir}/${service}/config";
+          guiAddress = "${config.homelab.gladosIP}:${toString port}";
+          openDefaultPorts = true;
+          settings = {
+            devices = {
+              "kagura" = {
+                id = "EJXVF3G-XBWMYZT-WIX3AZA-37FCW6M-HZBXZGE-HJNRESR-NMX67SI-CHN6FAO";
+                autoAcceptFolders = true;
+              };
+              "mayuri" = {
+                id = "LUWLTCC-GRPZW7H-OQWX6AU-ZCFFFO6-HWH6FTC-PIIZITI-YPT4MNQ-GCSLCAG";
+                autoAcceptFolders = true;
+              };
+              "misato" = {
+                id = "4TIZGOT-CPJ47IF-MDUELV4-5NOGKKY-YFPTSNQ-EDM54NG-LY2OT7T-KITLXAM";
+                autoAcceptFolders = true;
+              };
+            };
+            options = {
+              globalAnnounceEnabled = true;
+              relaysEnabled = true;
+              urAccepted = -1;
+            };
 
-        settings = {
-          devices = {
-            "kagura" = {
-              id = "EJXVF3G-XBWMYZT-WIX3AZA-37FCW6M-HZBXZGE-HJNRESR-NMX67SI-CHN6FAO";
-              autoAcceptFolders = true;
-            };
-            "mayuri" = {
-              id = "LUWLTCC-GRPZW7H-OQWX6AU-ZCFFFO6-HWH6FTC-PIIZITI-YPT4MNQ-GCSLCAG";
-              autoAcceptFolders = true;
-            };
-            "misato" = {
-              id = "4TIZGOT-CPJ47IF-MDUELV4-5NOGKKY-YFPTSNQ-EDM54NG-LY2OT7T-KITLXAM";
-              autoAcceptFolders = true;
-            };
-          };
-          options = {
-            globalAnnounceEnabled = true;
-            relaysEnabled = true;
-            urAccepted = -1;
-          };
-
-          folders = {
-            "Notes" = {
-              id = "notes";
-              path = "${hl.storageDir}/Notes";
-              label = "Notes";
-              devices = [
-                "kagura"
-                "mayuri"
-                "misato"
-              ];
+            folders = {
+              "Notes" = {
+                id = "notes";
+                path = "${hl.storageDir}/Notes";
+                label = "Notes";
+                devices = [
+                  "kagura"
+                  "mayuri"
+                  "misato"
+                ];
+              };
             };
           };
         };

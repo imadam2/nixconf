@@ -15,9 +15,18 @@
       security.sudo.extraConfig = ''
         Defaults lecture = never 
       '';
+
       fileSystems = {
         "/persist".neededForBoot = true;
         "/nix".neededForBoot = true;
+      };
+
+      boot = {
+        supportedFilesystems = [ "zfs" ];
+        zfs = {
+          forceImportRoot = true;
+          devNodes = "/dev";
+        };
       };
 
       preservation = {
@@ -87,7 +96,6 @@
               # ".local/share/Steam"
               # ".local/share/lutris"
               # ".local/share/umu"
-              # ".lunarclient"
               # ".minecraft"
               # ".steam"
               # "Games"

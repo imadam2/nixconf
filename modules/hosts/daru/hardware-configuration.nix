@@ -36,40 +36,40 @@ in
         };
       };
 
-      fileSystems = {
-        "/" = {
-          device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
-          fsType = "btrfs";
-          options = [ "subvol=@" ];
-        };
+      #fileSystems = {
+      #  "/" = {
+      #    device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
+      #    fsType = "btrfs";
+      #    options = [ "subvol=@" ];
+      #  };
 
-        "/nix" = {
-          device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
-          fsType = "btrfs";
-          options = [ "subvol=@nix" ];
-        };
+      #  "/nix" = {
+      #    device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
+      #    fsType = "btrfs";
+      #    options = [ "subvol=@nix" ];
+      #  };
 
-        "/.snapshots" = {
-          device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
-          fsType = "btrfs";
-          options = [ "subvol=@.snapshots" ];
-        };
+      #  "/.snapshots" = {
+      #    device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
+      #    fsType = "btrfs";
+      #    options = [ "subvol=@.snapshots" ];
+      #  };
 
-        "/home" = {
-          device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
-          fsType = "btrfs";
-          options = [ "subvol=@home" ];
-        };
+      #  "/home" = {
+      #    device = "/dev/disk/by-uuid/261b7b72-5359-4405-ac9b-5821722e7ebe";
+      #    fsType = "btrfs";
+      #    options = [ "subvol=@home" ];
+      #  };
 
-        "/boot" = {
-          device = "/dev/disk/by-uuid/5EE9-01AF";
-          fsType = "vfat";
-          options = [
-            "fmask=0177"
-            "dmask=0077"
-          ];
-        };
-      };
+      #  "/boot" = {
+      #    device = "/dev/disk/by-uuid/5EE9-01AF";
+      #    fsType = "vfat";
+      #    options = [
+      #      "fmask=0177"
+      #      "dmask=0077"
+      #    ];
+      #  };
+      #};
 
       swapDevices = [ ];
 

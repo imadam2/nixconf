@@ -21,6 +21,18 @@ in
         ];
       };
 
+      sops.secrets = {
+        tjd-lol_api = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+        elpsy-moe_api = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+        cloudflare_email = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+      };
+
       services = {
         ${service} = {
           enable = true;

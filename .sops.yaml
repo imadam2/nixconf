@@ -1,5 +1,6 @@
 keys:
-  - &daru_host age1lakwj5gtc8sjksshhy850eqeh4ac7gkp39xecqhngaldr5xj7ayqvz6yj3
+  - &akeno_host age1hykuvxgvhw4lc6ejnk2jhdxqkedtmsfqqtmlsrvefqpkwpsmzarsa6pwnu
+  - &daru_host age1v6vgax85ch7mmwrds2qks5kxg68d2s35xyzhf4cvlnuuyh4jaekqcnulc2
   - &daru_user age178f7dvqqr4r2k06fj3u5lrmg4n4qzu5u2q03vwjes42n5dajnaeshxnn69
   - &glados_host age1kglyf3c43cxkkw26lvltp9ra2q3vlnl66ys8hzw55vdwsnux6qsq2dsj0f
   - &kagura_host age1fne03qn6vteeuwhx2kfpf2ey52rhrv4pwakf55qezrruul0sdsls83awj3
@@ -15,6 +16,7 @@ creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|enc)$
     key_groups:
         - age:
+            - *akeno_host
             - *daru_host
             - *daru_user
             - *glados_host

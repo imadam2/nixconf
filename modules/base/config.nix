@@ -26,7 +26,6 @@
         domain = "elpsy.moe";
         gitEmail = "248238336+imadam2@users.noreply.github.com";
         gitName = "imadam2";
-        homeDir = "/home/ye";
         timezone = "Europe/Belfast";
         locale = "en_GB.UTF-8";
         stateVersion = "26.11";

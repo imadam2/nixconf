@@ -7,21 +7,29 @@ in
     modules = with self.nixosModules; [
       self.nixosModules."${hostname}Configuration"
       self.nixosModules."${hostname}Hardware"
+      self.nixosModules."${hostname}Disko"
 
       profileDesktop
       profileLaptop
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          profileDesktop
-        ];
-      }
+      preservation
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            profileDesktop
+          ];
+        }
+      )
     ];
   };
 
   flake.nixosModules."${hostname}Configuration" =
     { ... }:
     {
-      networking.hostName = "${hostname}";
+      networking = {
+        hostName = "${hostname}";
+        hostId = "888ce8b6";
+      };
 
       boot = {
         extraModprobeConfig = ''

@@ -1,10 +1,11 @@
-{ inputs, ... }:
+{ ... }:
 let
   hostname = baseNameOf ./.;
 in
 {
   flake.nixosModules."${hostname}Hardware" =
     {
+      config,
       lib,
       modulesPath,
       ...
@@ -12,29 +13,31 @@ in
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
-        (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
-        inputs.nixos-hardware.nixosModules.raspberry-pi-4
       ];
 
       boot = {
-        kernelModules = [ ];
+        kernelModules = [ "kvm-intel" ];
         extraModulePackages = [ ];
         initrd = {
           kernelModules = [ ];
           availableKernelModules = [
+            "xhci_pci"
+            "ahci"
+            "nvme"
             "usbhid"
-            "usb_storage"
+            "uas"
             "sd_mod"
+
+            "virtio_pci"
+            "sr_mod"
+            "virtio_blk"
           ];
         };
       };
 
       swapDevices = [ ];
 
-      nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
-
-      sdImage.compressImage = false;
-
-      hardware.enableRedistributableFirmware = true;
+      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 }

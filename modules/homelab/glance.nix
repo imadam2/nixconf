@@ -15,13 +15,11 @@ in
       services."${service}" = {
         enable = true;
         openFirewall = true;
-
         settings = {
           server = {
             host = "0.0.0.0";
             port = port;
           };
-
           theme = {
             background-color = "240 21 15";
             contrast-multiplier = 1.2;

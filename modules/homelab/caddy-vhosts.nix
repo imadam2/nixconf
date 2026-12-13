@@ -5,9 +5,9 @@
     let
       hl = config.homelab;
       glados = hl.gladosIP;
+      akeno = hl.akenoTS;
 
-      # Map subdomains to local ports on glados
-      simpleProxies = {
+      services = {
         jellyfin = 8096;
         immich = 2283;
         prowlarr = 9696;
@@ -27,7 +27,7 @@
             useACMEHost = hl.domain;
             extraConfig = "reverse_proxy \"${glados}:${toString port}\"";
           };
-        }) simpleProxies)
+        }) services)
         // {
           "opnsense.${hl.domain}" = {
             useACMEHost = hl.domain;
@@ -36,6 +36,21 @@
           "jfpub.${hl.domain}" = {
             useACMEHost = hl.domain;
             extraConfig = "reverse_proxy \"${glados}:8096\"";
+          };
+
+          "adguard_akeno.${hl.domain}" = {
+            useACMEHost = "${hl.domain}";
+            extraConfig = "reverse_proxy \"${akeno}:3000\"";
+          };
+          "pikvm.${hl.domain}" = {
+            useACMEHost = hl.domain;
+            extraConfig = ''
+              reverse_proxy https://10.1.10.150:443 {
+                transport http {
+                  tls_insecure_skip_verify
+                }
+              }
+            '';
           };
           "proxmox.${hl.domain}" = {
             useACMEHost = hl.domain;

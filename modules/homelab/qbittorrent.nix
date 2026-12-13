@@ -19,6 +19,12 @@ in
         ];
       };
 
+      sops.secrets = {
+        qbittorrent_password = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+      };
+
       services = {
         ${service} = {
           enable = true;

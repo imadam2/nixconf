@@ -11,12 +11,15 @@ in
 
       profileDesktop
       preservation
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          discord
-          profileDesktop
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            discord
+            profileDesktop
+          ];
+        }
+      )
     ];
   };
 

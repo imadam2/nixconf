@@ -463,7 +463,7 @@
             "rm" = "rm -vI";
             "rsync" = "rsync -vrPlu";
             "md" = "mkdir -pv";
-            "fa" = "fastfetch --config examples/13.jsonc";
+            "fa" = "fastfetch --config neofetch --logo small";
 
             "g" = "git";
             "gc" = "git clone";

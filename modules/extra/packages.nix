@@ -11,6 +11,7 @@
       home.packages = with pkgs; [
         evtest
         grim
+        mumble
         nixos-anywhere
         orca-slicer
         pavucontrol

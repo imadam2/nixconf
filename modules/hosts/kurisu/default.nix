@@ -26,11 +26,14 @@ in
       unifi
       uptime-kuma
       vaultwarden
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          profileServer
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            profileServer
+          ];
+        }
+      )
     ];
   };
 
@@ -43,13 +46,6 @@ in
       };
 
       networking.hostName = "${hostname}";
-
-      services = {
-        openssh.enable = true;
-        resolved.settings.Resolve = lib.mkForce {
-          DNSStubListener = false;
-        };
-      };
 
       boot.kernelParams = [
         "i915.enable_rc6=1"

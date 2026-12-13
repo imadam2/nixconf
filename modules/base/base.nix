@@ -95,35 +95,22 @@
           };
           password_plaintext = {
           };
-          tjd-lol_api = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
-          elpsy-moe_api = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
-          cloudflare_email = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
-          qbittorrent_password = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
-          slskd = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
-          immich_api = {
-            sopsFile = ../../secrets/homelab.yaml;
-          };
         };
       };
+
+      programs.ssh.extraConfig = ''
+        Host akeno
+          HostName akeno.tailbcaf4e.ts.net
+      '';
 
       boot = {
         kernelPackages = pkgs.linuxPackages_latest;
         loader = {
+          efi.canTouchEfiVariables = lib.mkDefault true;
           systemd-boot = {
             enable = lib.mkDefault true;
             configurationLimit = 5;
           };
-          efi.canTouchEfiVariables = lib.mkDefault true;
         };
       };
 
@@ -163,6 +150,5 @@
         unzip
         wget
       ];
-
     };
 }

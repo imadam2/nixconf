@@ -12,6 +12,10 @@
           type = lib.types.str;
           default = "10.1.10.3";
         };
+        akenoTS = lib.mkOption {
+          type = lib.types.str;
+          default = "100.92.194.93";
+        };
         rootDir = lib.mkOption {
           type = lib.types.str;
           default = "/mnt/user";

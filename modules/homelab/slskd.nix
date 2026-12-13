@@ -22,6 +22,12 @@ in
         ];
       };
 
+      sops.secrets = {
+        slskd = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+      };
+
       services = {
         ${service} = {
           enable = true;

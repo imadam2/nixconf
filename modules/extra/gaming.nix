@@ -3,6 +3,7 @@
   flake.nixosModules.gaming =
     { pkgs, ... }:
     {
+      hardware.steam-hardware.enable = true;
       services = {
         sunshine = {
           enable = true;
@@ -23,12 +24,10 @@
           };
         };
       };
-      hardware.steam-hardware.enable = true;
       environment.systemPackages = with pkgs; [
         faugus-launcher
         gamemode
         libnotify
-        lunar-client
         protontricks
         protonup-qt
         steamtinkerlaunch

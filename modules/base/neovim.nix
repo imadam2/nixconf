@@ -10,8 +10,6 @@
         defaultEditor = true;
         viAlias = true;
         vimAlias = true;
-
-        # ── Options ─────────────────────────────────────────────────────────────
         opts = {
           number = true;
           relativenumber = true;
@@ -44,9 +42,7 @@
           backup = false;
           updatetime = 250;
           timeoutlen = 300;
-
           fillchars.__raw = ''{ eob = " " }'';
-
           clipboard = "unnamedplus";
         };
 
@@ -55,7 +51,6 @@
           maplocalleader = " ";
         };
 
-        # ── Theme ────────────────────────────────────────────────────────────────
         colorschemes.catppuccin = {
           enable = true;
           settings = {
@@ -83,9 +78,7 @@
           };
         };
 
-        # ── Keymaps ──────────────────────────────────────────────────────────────
         keymaps = [
-          # better up/down on wrapped lines
           {
             mode = [
               "n"
@@ -105,7 +98,6 @@
             options.expr = true;
           }
 
-          # window navigation
           {
             mode = "n";
             key = "<C-h>";
@@ -131,7 +123,6 @@
             options.desc = "Go to right window";
           }
 
-          # resize windows
           {
             mode = "n";
             key = "<C-Up>";
@@ -157,7 +148,6 @@
             options.desc = "Increase window width";
           }
 
-          # buffers
           {
             mode = "n";
             key = "<S-l>";
@@ -177,7 +167,6 @@
             options.desc = "Delete buffer";
           }
 
-          # move lines
           {
             mode = "n";
             key = "<A-j>";
@@ -215,7 +204,6 @@
             options.desc = "Move selection up";
           }
 
-          # better indenting in visual
           {
             mode = "v";
             key = "<";
@@ -227,7 +215,6 @@
             action = ">gv";
           }
 
-          # file tree
           {
             mode = "n";
             key = "<leader>e";
@@ -241,7 +228,6 @@
             options.desc = "Focus file tree";
           }
 
-          # telescope — general
           {
             mode = "n";
             key = "<leader>ff";
@@ -291,7 +277,6 @@
             options.desc = "Document symbols";
           }
 
-          # telekasten — notes
           {
             mode = "n";
             key = "<leader>nf";
@@ -359,7 +344,6 @@
             options.desc = "Telekasten panel";
           }
 
-          # LSP
           {
             mode = "n";
             key = "gd";
@@ -427,7 +411,6 @@
             options.desc = "Format buffer";
           }
 
-          # git
           {
             mode = "n";
             key = "<leader>gg";
@@ -459,7 +442,6 @@
             options.desc = "Previous hunk";
           }
 
-          # misc
           {
             mode = "n";
             key = "<leader>w";
@@ -498,10 +480,7 @@
           }
         ];
 
-        # ── Plugins ──────────────────────────────────────────────────────────────
         plugins = {
-
-          # LSP
           lsp = {
             enable = true;
             inlayHints = true;
@@ -517,7 +496,6 @@
             };
           };
 
-          # Completion
           cmp = {
             enable = true;
             settings = {
@@ -582,7 +560,6 @@
           cmp-path.enable = true;
           cmp_luasnip.enable = true;
 
-          # Treesitter
           treesitter = {
             enable = true;
             settings = {
@@ -594,7 +571,6 @@
           treesitter-textobjects.enable = true;
           rainbow-delimiters.enable = true;
 
-          # Telescope
           telescope = {
             enable = true;
             settings.defaults = {
@@ -608,7 +584,6 @@
             extensions.ui-select.enable = true;
           };
 
-          # File tree
           neo-tree = {
             enable = true;
             settings = {
@@ -627,7 +602,6 @@
             };
           };
 
-          # Statusline
           lualine = {
             enable = true;
             settings = {
@@ -671,7 +645,6 @@
             };
           };
 
-          # Bufferline
           bufferline = {
             enable = true;
             settings.options = {
@@ -685,7 +658,6 @@
             };
           };
 
-          # Dashboard
           alpha = {
             enable = true;
             settings = {
@@ -796,10 +768,10 @@
             };
           };
 
-          # Git
           gitsigns = {
             enable = true;
             settings = {
+              current_line_blame = false;
               signs = {
                 add.text = "▎";
                 change.text = "▎";
@@ -808,7 +780,6 @@
                 changedelete.text = "▎";
                 untracked.text = "▎";
               };
-              current_line_blame = false;
             };
           };
           neogit = {
@@ -817,7 +788,6 @@
           };
           diffview.enable = true;
 
-          # Editing
           conform-nvim = {
             enable = true;
             settings = {
@@ -849,7 +819,6 @@
           };
           nvim-surround.enable = true;
 
-          # UI
           which-key = {
             enable = true;
             settings.spec = [
@@ -876,7 +845,7 @@
               {
                 __unkeyed = "<leader>n";
                 group = "notes";
-              } # ← telekasten
+              }
             ];
           };
           noice = {
@@ -902,7 +871,6 @@
           web-devicons.enable = true;
           dressing.enable = true;
 
-          # Navigation
           flash = {
             enable = true;
             settings.modes.char.jump_labels = true;
@@ -912,7 +880,6 @@
             settings.settings.save_on_toggle = true;
           };
 
-          # Terminal
           toggleterm = {
             enable = true;
             settings = {
@@ -941,12 +908,11 @@
 
         extraPlugins = with pkgs.vimPlugins; [
           catppuccin-nvim
-          telekasten-nvim # telekasten
-          calendar-vim # calendar view used by telekasten
+          telekasten-nvim
+          calendar-vim
         ];
 
         extraConfigLua = ''
-          -- ── Diagnostic signs ──────────────────────────────────────────────────
           vim.diagnostic.config({
             virtual_text     = { prefix = "●" },
             signs            = true,
@@ -963,11 +929,9 @@
             },
           })
 
-          -- Rounded borders on LSP hover/signature
           vim.lsp.handlers["textDocument/hover"]         = vim.lsp.with(vim.lsp.handlers.hover,          { border = "rounded" })
           vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
 
-          -- ── Harpoon ───────────────────────────────────────────────────────────
           local harpoon = require("harpoon")
           vim.keymap.set("n", "<leader>ha", function() harpoon:list():add() end,                         { desc = "Harpoon add" })
           vim.keymap.set("n", "<leader>hh", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = "Harpoon menu" })
@@ -976,11 +940,6 @@
           vim.keymap.set("n", "<leader>3",  function() harpoon:list():select(3) end,                     { desc = "Harpoon 3" })
           vim.keymap.set("n", "<leader>4",  function() harpoon:list():select(4) end,                     { desc = "Harpoon 4" })
 
-          -- ── Telekasten ────────────────────────────────────────────────────────
-          -- Notes live at ~/notes. Subdirs:
-          --   ~/notes/       ← main notes
-          --   ~/notes/daily/ ← daily journal notes
-          --   ~/notes/templates/ ← note templates
           local home = vim.fn.expand("~")
 
           require("telekasten").setup({
@@ -988,52 +947,33 @@
             dailies      = home .. "/Documents/Notes/daily",
             weeklies     = home .. "/Documents/Notes/weekly",
             templates    = home .. "/Documents/Notes/templates",
-
-            -- Use telescope for all pickers
             extension    = ".md",
             new_note_filename = "title",
-
-            -- Follow [[WikiLinks]] with Enter in normal mode
             follow_creates_nonexisting = true,
-
-            -- Calendar integration
             plug_into_calendar = true,
             calendar_opts = {
               weeknm = 4,
               calendar_monday = 1,
               calendar_highlight_today = 1,
             },
-
-            -- Template for new notes
             template_new_note    = home .. "/Documents/Notes/templates/note.md",
             template_new_daily   = home .. "/Documents/Notes/templates/daily.md",
             template_new_weekly  = home .. "/Documents/Notes/templates/weekly.md",
-
-            -- Telescope settings
             telescope_sorter = function()
               return require("telescope").extensions.fzf.native_fzf_sorter()
             end,
-
-            -- Media / image support
             media_previewer = "telescope-media-files",
-
-            -- Tag notation: #tag
             tag_notation = "#tag",
-
-            -- Close after following a link
             close_after_yanking = false,
             insert_after_inserting = true,
           })
 
-          -- In insert mode inside a note, <C-l> inserts a [[link]]
           vim.keymap.set("i", "<C-l>", "<cmd>Telekasten insert_link<cr>", { desc = "Insert link" })
 
-          -- Make sure the notes directory and subdirs exist
           vim.fn.mkdir(home .. "/Documents/Notes/daily",     "p")
           vim.fn.mkdir(home .. "/Documents/Notes/weekly",    "p")
           vim.fn.mkdir(home .. "/Documents/Notes/templates", "p")
 
-          -- Default templates (written once if they don't exist)
           local function write_if_missing(path, content)
             if vim.fn.filereadable(path) == 0 then
               local f = io.open(path, "w")

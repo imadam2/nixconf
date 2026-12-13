@@ -23,6 +23,12 @@ in
         ];
       };
 
+      sops.secrets = {
+        immich_api = {
+          sopsFile = ../../secrets/homelab.yaml;
+        };
+      };
+
       services = {
         ${service} = {
           enable = true;

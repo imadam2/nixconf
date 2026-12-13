@@ -21,11 +21,11 @@ in
           useACMEHost = "${hl.domain}";
           extraConfig = ''
             reverse_proxy https://localhost:8443 {
+              header_up Host {host}
+              header_up X-Forwarded-Host {host}
               transport http {
                 tls_insecure_skip_verify
               }
-              header_up Host {host}
-              header_up X-Forwarded-Host {host}
             }
           '';
         };

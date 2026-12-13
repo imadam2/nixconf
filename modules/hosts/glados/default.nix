@@ -27,16 +27,23 @@ in
       slskd
       sonarr
       syncthing
-      {
-        home-manager.users.ye.imports = with self.homeModules; [
-          profileServer
-        ];
-      }
+      (
+        { config, ... }:
+        {
+          home-manager.users.${config.my.username}.imports = with self.homeModules; [
+            profileServer
+          ];
+        }
+      )
     ];
   };
 
   flake.nixosModules."${hostname}Configuration" =
-    { pkgs, ... }:
+    {
+      pkgs,
+      lib,
+      ...
+    }:
     {
       topology.self = {
         name = "${hostname}";
@@ -61,9 +68,9 @@ in
         wantedBy = [ "multi-user.target" ];
 
         serviceConfig = {
-          ExecStart = "/home/ye/agent";
+          ExecStart = lib.getExe pkgs.glance-agent;
           Restart = "on-failure";
-          User = "ye"; # run as your user, not root
+          DynamicUser = true;
         };
       };
 
@@ -75,18 +82,13 @@ in
         smartmontools
       ];
 
-      services = {
-        openssh.enable = true;
-      };
-
       powerManagement = {
         enable = true;
         cpuFreqGovernor = "schedutil";
       };
 
-      hardware.enableRedistributableFirmware = true;
-
       hardware = {
+        enableRedistributableFirmware = true;
         cpu.intel.updateMicrocode = true;
         enableAllFirmware = true;
         graphics = {

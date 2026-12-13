@@ -24,6 +24,7 @@
         fsType = "none";
         options = [ "bind" ];
       };
+
       services = {
         nfs = {
           server = {
@@ -51,19 +52,19 @@
               "ntlm auth" = "yes";
               "bind interfaces only" = "yes";
             };
-            storage = {
-              path = "${hl.storageDir}";
-              writeable = "true";
-              browseable = "yes";
-              "read only" = "no";
-              "guest ok" = "yes";
-              "guest account" = "ye";
-            };
             media = {
               path = "${hl.mediaDir}";
               writeable = "true";
               browseable = "yes";
               "read only" = "yes";
+              "guest ok" = "yes";
+              "guest account" = "ye";
+            };
+            storage = {
+              path = "${hl.storageDir}";
+              writeable = "true";
+              browseable = "yes";
+              "read only" = "no";
               "guest ok" = "yes";
               "guest account" = "ye";
             };
