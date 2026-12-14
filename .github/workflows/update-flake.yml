@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-      - uses: actions/checkout@v6
+        uses: actions/checkout@v6
 
       - name: Install Determinate Nix
-      - uses: DeterminateSystems/determinate-nix-action@v3
+        uses: DeterminateSystems/determinate-nix-action@v3
 
       - name: Update flake.lock
         id: update
@@ -33,4 +33,4 @@ jobs:
         if: steps.update.outputs.pull-request-number != ''
         run: gh pr merge --auto --squash "${{ steps.update.outputs.pull-request-number }}"
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN_FOR_UPDATES}}
+          GH_TOKEN: ${{ secrets.GH_TOKEN_FOR_UPDATES }}
