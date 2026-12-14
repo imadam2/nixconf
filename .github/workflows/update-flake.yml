@@ -1,27 +1,19 @@
-name: "Update Flake Lockfile"
+name: update-flake-lock
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * 1" # Runs every Monday at 00:00
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    - cron: "0 16 * * 1"
+      timezone: 'Europe/London'
 
 jobs:
-  update:
+  lockfile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: master
-
-      - uses: DeterminateSystems/nix-installer-action@main
-        with:
-          flakehub: false
-
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Install Determinate Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
       - name: Update flake.lock
         uses: DeterminateSystems/update-flake-lock@main
         with:
-          target-branch: master
-          pr-title: "chore: update flake.lock"
-          pr-labels: "dependencies, automated"
+          token: ${{ secrets.GH_TOKEN_FOR_UPDATES }}
