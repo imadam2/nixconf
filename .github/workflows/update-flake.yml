@@ -1,9 +1,9 @@
-name: Update flake.lock
+name: update-flake-lock
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 16 * * 1"   # Sundays 03:00 UTC
+    - cron: "0 16 * * 1"
 
 permissions:
   contents: write
