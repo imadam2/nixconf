@@ -9,7 +9,7 @@ keys:
   - &mayuri_user age1x5mapzr2pcswvela9nmdah6uzrv4csthupk2vkslwjpne32m6d3syp9nst
   - &shinobu_host age1m664hzczmxyzy04glmt0v3auwjl0xu2dn958clgegdyh5x7zkptqrtmkq0
   - &ritsuko_host age1rmmaw25jkf3cuf6yjvxxmc8f9rrn4u7g905wj0vxrrp49upsqglskulgmu
-  - &vm_host age1gn0rg9md4wpl7ax744rpa75cnrfjcad306fwe9m2eyewsm43897s07j444
+  - &vm_host age1amf3m46p876sdaxvsnm0yucz07lzgur4hl0jxxnn9l2grsree3ysmjk9lj
   - &proxmox_nixos_host age140gzt72lwcef5c0uskhq7s9edzk43f8h34cwq5h2hj4tlxjqn4jqjzxwf8
 
 creation_rules:
