@@ -27,7 +27,6 @@ in
             obs
             osu
             profileDesktop
-            zen
           ];
         }
       )

@@ -20,6 +20,17 @@
           "video/webm" = "mpv.desktop";
           "video/x-matroska" = "mpv.desktop";
           "video/x-mkv" = "mpv.desktop";
+          "image/png" = "imv.desktop";
+          "image/jpeg" = "imv.desktop";
+          "image/gif" = "imv.desktop";
+          "image/webp" = "imv.desktop";
+          "image/bmp" = "imv.desktop";
+          "image/tiff" = "imv.desktop";
+          "image/svg+xml" = "imv.desktop";
+          "image/avif" = "imv.desktop";
+          "image/heif" = "imv.desktop";
+          "image/jxl" = "imv.desktop";
+          "image/x-icon" = "imv.desktop";
         };
       };
 

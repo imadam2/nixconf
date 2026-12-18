@@ -292,6 +292,11 @@ in
                           icon = "sh:adguard-home";
                         }
                         {
+                          title = "AdGuard Home (akeno)";
+                          url = "https://adguard_akeno.${hl.domain}";
+                          icon = "sh:adguard-home";
+                        }
+                        {
                           title = "UniFi";
                           url = "https://unifi.${hl.domain}";
                           icon = "sh:ubiquiti-unifi";
@@ -310,6 +315,11 @@ in
                           title = "Proxmox";
                           url = "https://proxmox.${hl.domain}";
                           icon = "sh:proxmox";
+                        }
+                        {
+                          title = "PiKVM";
+                          url = "https://pikvm.${hl.domain}";
+                          icon = "sh:pikvm";
                         }
                       ];
                     }

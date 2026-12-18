@@ -26,6 +26,10 @@
       programs = {
         nix-index-database.comma.enable = true;
         fish.enable = true;
+        ssh.extraConfig = ''
+          Host akeno
+            HostName akeno.tailbcaf4e.ts.net
+        '';
       };
 
       zramSwap = {
@@ -41,6 +45,9 @@
           home = config.my.homeDir;
           shell = pkgs.fish;
           hashedPasswordFile = config.sops.secrets.password.path;
+          openssh.authorizedKeys.keys = [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINWKYIrwL21t4Q/hbGUmLuVFOb1b77OHjbL0vqSo13kc ye@atlas"
+          ];
           extraGroups = [
             "wheel"
             "networkmanager"
@@ -98,11 +105,6 @@
         };
       };
 
-      programs.ssh.extraConfig = ''
-        Host akeno
-          HostName akeno.tailbcaf4e.ts.net
-      '';
-
       boot = {
         kernelPackages = pkgs.linuxPackages_latest;
         loader = {
@@ -115,6 +117,7 @@
       };
 
       services = {
+        fstrim.enable = true;
         resolved = {
           enable = true;
           settings.Resolve = {
@@ -150,5 +153,6 @@
         unzip
         wget
       ];
+
     };
 }

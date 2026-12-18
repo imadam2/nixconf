@@ -4,12 +4,14 @@
     { pkgs, ... }:
     {
       hardware.steam-hardware.enable = true;
+
       services = {
         sunshine = {
           enable = true;
           openFirewall = true;
         };
       };
+
       programs = {
         gamemode.enable = true;
         steam = {
@@ -24,6 +26,7 @@
           };
         };
       };
+
       environment.systemPackages = with pkgs; [
         faugus-launcher
         gamemode

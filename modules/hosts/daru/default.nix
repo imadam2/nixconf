@@ -8,9 +8,9 @@ in
       self.nixosModules."${hostname}Configuration"
       self.nixosModules."${hostname}Hardware"
       self.nixosModules."${hostname}Disko"
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-w520
 
       profileDesktop
-      profileLaptop
       preservation
       (
         { config, ... }:
@@ -43,6 +43,8 @@ in
           "nvidia_modeset"
         ];
       };
+
+      services.openssh.enable = true;
 
       services.udev.extraRules = ''
         ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"

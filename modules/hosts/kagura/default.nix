@@ -8,6 +8,7 @@ in
       self.nixosModules."${hostname}Configuration"
       self.nixosModules."${hostname}Hardware"
       self.nixosModules."${hostname}Disko"
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
 
       profileDesktop
       preservation
@@ -39,41 +40,6 @@ in
           libva-vdpau-driver
           libvdpau-va-gl
         ];
-      };
-
-      boot = {
-        kernelParams = [
-          "i915.enable_psr=0"
-        ];
-        kernelModules = [
-          "thinkpad_acpi"
-        ];
-        extraModprobeConfig = ''
-          options thinkpad_acpi fan_control=1
-        '';
-      };
-
-      services = {
-        throttled.enable = true;
-        tlp = {
-          enable = true;
-          settings = {
-            CPU_SCALING_GOVERNOR_ON_AC = "performance";
-            CPU_SCALING_GOVERNOR_ON_BAT = "performance";
-
-            CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-            CPU_ENERGY_PERF_POLICY_ON_BAT = "performance";
-
-            START_CHARGE_THRESH_BAT0 = 75;
-            STOP_CHARGE_THRESH_BAT0 = 80;
-
-            RUNTIME_PM_ON_AC = "auto";
-            RUNTIME_PM_ON_BAT = "auto";
-
-            WIFI_PWR_ON_AC = "off";
-            WIFI_PWR_ON_BAT = "on";
-          };
-        };
       };
     };
 }

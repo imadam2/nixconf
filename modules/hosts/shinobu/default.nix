@@ -9,9 +9,11 @@ in
       self.nixosModules."${hostname}Configuration"
       self.nixosModules."${hostname}Hardware"
       self.nixosModules."${hostname}Disko"
+      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x230
 
+      preservation
       profileDesktop
-      profileLaptop
+      wifi
       (
         { config, ... }:
         {
@@ -26,6 +28,13 @@ in
   flake.nixosModules."${hostname}Configuration" =
     { ... }:
     {
-      networking.hostName = "${hostname}";
+      networking = {
+        hostName = "${hostname}";
+        hostId = "716cee0b";
+      };
+      services.openssh = {
+        enable = true;
+        settings.PasswordAuthentication = false;
+      };
     };
 }

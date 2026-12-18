@@ -492,7 +492,6 @@
             "untar" = "tar -zxvf";
             "mktar" = "tar -cvzf";
 
-            # Nixos related
             "nr" = "nixos-rebuild";
             "nuc" = "nh os switch ~/nixconf -u && nh clean all";
             "nru" = "z ~/nixconf && sudo nixos-rebuild switch --flake . --upgrade";

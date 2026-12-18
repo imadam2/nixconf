@@ -25,7 +25,6 @@
       imports = with self.homeModules; [
         desktop
         firefox
-        jellyfin-add-to-playlist
         mangowm
         media
         neovim

@@ -15,11 +15,18 @@ gc:
 iso:
   nix build ~/nixconf#nixosConfigurations.iso.config.system.build.isoImage
 
-up:
-  nh os switch ~/nixconf
-
 ug:
   nh os switch ~/nixconf -u
+
+up host="":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [ -z "{{host}}" ]; then
+    nh os switch ~/nixconf
+  else
+    nh os switch ~/nixconf -H {{host}} --target-host {{host}} --ask
+    ssh {{host}} 'cd ~/nixconf && git pull'
+  fi
 
 vm host:
   #!/usr/bin/env bash
@@ -27,36 +34,68 @@ vm host:
   nixos-rebuild build-vm --flake ~/nixconf#{{host}}
   QEMU_OPTS="-m 8192M -smp 8" ./result/bin/run-*-vm
 
-rup host:
-  #!/usr/bin/env bash
-  set -euo pipefail
-  nh os switch ~/nixconf -H {{host}} --target-host {{host}} --ask
-  ssh {{host}} 'cd ~/nixconf && git pull'
+
+user := "ye"
+url := "https://github.com/imadam2/nixconf.git"
+pushurl := "git@github.com:imadam2/nixconf.git"
 
 deploy host ip persist="":
   #!/usr/bin/env bash
   set -euo pipefail
 
+  root="/tmp/{{host}}keys"
+  repo="$HOME/nixconf"
+
   if [ "{{persist}}" = "persist" ]; then
-    keydir="/tmp/{{host}}keys/persist/etc/ssh"
+    prefix="$root/persist"
+    chowndir="/persist/home/{{user}}"
   else
-    keydir="/tmp/{{host}}keys/etc/ssh"
+    prefix="$root"
+    chowndir="/home/{{user}}"
   fi
 
-  mkdir -pv "$keydir"
+  keydir="$prefix/etc/ssh"
+  homedir="$prefix/home/{{user}}"
+
+  rm -rf "$root"
+  mkdir -pv "$keydir" "$homedir"
 
   if [ "{{persist}}" = "persist" ]; then
-    systemd-machine-id-setup --root="/tmp/{{host}}keys/persist" --print
+    systemd-machine-id-setup --root="$prefix" --print
   fi
 
-  ssh-keygen -t ed25519 -N "" -f "$keydir/ssh_host_ed25519_key" 
-  echo ""
-  echo "== Age public key for {{host}} =="
-  ssh-to-age -i "$keydir/ssh_host_ed25519_key.pub"
-  echo "================================="
-  echo ""
-  echo ">>> Add the anchor + age entry above to .sops.yaml, save, then press Enter <<<"
-  read -r _
-  sops updatekeys secrets/secrets.yaml
-  sops updatekeys secrets/homelab.yaml
-  nixos-anywhere --flake ~/nixconf#{{host}} --target-host root@{{ip}} --extra-files /tmp/{{host}}keys
+  ssh-keygen -t ed25519 -N "" -f "$keydir/ssh_host_ed25519_key"
+
+  age=$(ssh-to-age -i "$keydir/ssh_host_ed25519_key.pub")
+  name="{{host}}_host"
+  echo "Age public key for {{host}}: $age"
+
+  cd "$repo"
+
+  if grep -q "^  - &$name " .sops.yaml; then
+    sed -i "s|^\(  - &$name \).*|\1$age|" .sops.yaml
+  else
+    last=$(grep -n '^  - &' .sops.yaml | tail -1 | cut -d: -f1)
+    sed -i "${last}a\\  - \&$name $age" .sops.yaml
+
+    last=$(grep -n '^ *- \*' .sops.yaml | tail -1 | cut -d: -f1)
+    sed -i "${last}a\\            - *$name" .sops.yaml
+  fi
+
+  git diff .sops.yaml
+  sops updatekeys -y secrets/secrets.yaml
+  sops updatekeys -y secrets/homelab.yaml
+
+  git commit -m "sops: add {{host}}" -- .sops.yaml secrets/ || true
+  git push
+
+  git clone "$repo" "$homedir/nixconf"
+  git -C "$homedir/nixconf" remote set-url origin "{{url}}"
+  git -C "$homedir/nixconf" remote set-url --push origin "{{pushurl}}"
+
+  nixos-anywhere --flake "$repo#{{host}}" \
+    --target-host root@{{ip}} \
+    --extra-files "$root" \
+    --chown "$chowndir" 1000:100
+
+  rm -rf "$root"

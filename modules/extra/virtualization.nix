@@ -3,17 +3,17 @@
   flake.nixosModules.virtualization =
     { config, pkgs, ... }:
     {
+      services.spice-vdagentd.enable = true;
+
       virtualisation = {
+        spiceUSBRedirection.enable = true;
         libvirtd = {
           enable = true;
           qemu = {
             swtpm.enable = true;
           };
         };
-        spiceUSBRedirection.enable = true;
       };
-
-      services.spice-vdagentd.enable = true;
 
       users.users.${config.my.username} = {
         extraGroups = [

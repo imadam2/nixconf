@@ -2,7 +2,7 @@
 {
   flake.homeModules.noctalia =
     {
-      config,
+      osConfig,
       pkgs,
       lib,
       ...
@@ -27,7 +27,7 @@
             colorScheme = "stylix";
           };
           shell = {
-            avatar_path = "${config.home.homeDirectory}/nixconf/assets/pfp.jpg";
+            avatar_path = "${osConfig.my.homeDir}/nixconf/assets/pfp.jpg";
             corner_radius_scale = 0;
             font_family = lib.mkForce "IosevkaTerm NFM SemiBold";
             screen_time_enabled = true;
@@ -56,7 +56,7 @@
           plugin_settings."noctalia/bitwarden" = {
             gen_length = 24;
             gen_special = true;
-            server_url = "https://vaultwarden.elpsy.moe";
+            server_url = "https://vaultwarden.${osConfig.my.domain}";
             vault_timeout = "never";
           };
           plugins = {
@@ -103,17 +103,6 @@
             directory = "${wallpaperDir}";
             default = {
               path = "${wallpaperDir}";
-            };
-            monitors = {
-              DP-1 = {
-                path = "${wallpaperDir}/flowers-21_hr.png";
-              };
-              DP-2 = {
-                path = "${wallpaperDir}/nerv_catppuccinn_uw.jpg";
-              };
-              LVDS-1 = {
-                path = "${wallpaperDir}/rei-ii.jpg";
-              };
             };
           };
           bar = {

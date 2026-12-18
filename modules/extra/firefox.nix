@@ -1,11 +1,12 @@
 { inputs, ... }:
 {
   flake.homeModules.firefox =
-    { pkgs, ... }:
+    { osConfig, pkgs, ... }:
     {
       stylix.targets.firefox = {
         profileNames = [ "default" ];
       };
+
       programs.firefox = {
         enable = true;
         policies = {
@@ -56,7 +57,7 @@
             "browser.newtabpage.activity-stream.showSponsored" = false;
             "browser.newtabpage.enabled" = false;
             "browser.quickactions.enabled" = false;
-            "browser.startup.homepage" = "https://glance.elpsy.moe";
+            "browser.startup.homepage" = "https://glance.${osConfig.my.domain}";
             "browser.toolbars.bookmarks.visibility" = "never";
             "browser.uidensity" = 1;
             "dom.security.https_only_mode" = true;

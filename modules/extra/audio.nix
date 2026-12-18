@@ -8,6 +8,7 @@
         pavucontrol
         easyeffects
       ];
+
       services.pipewire = {
         enable = true;
         pulse.enable = true;

@@ -15,10 +15,6 @@
           type = types.str;
           default = "/home/${config.my.username}";
         };
-        wallpaper = mkOption {
-          type = types.path;
-          default = ../../assets/wallpapers/nix-black_hr.png;
-        };
       };
 
       config.my = {

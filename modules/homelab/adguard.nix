@@ -27,7 +27,6 @@ in
         ${service} = {
           enable = true;
           openFirewall = true;
-          port = port;
           settings = {
             http = {
               address = "0.0.0.0:${toString port}";
@@ -35,23 +34,40 @@ in
             dns = {
               bind_hosts = [ "0.0.0.0" ];
               port = 53;
+              upstream_mode = "parallel";
+              local_domain_name = "${hl.domain}";
+              cache_size = 4194304;
+              cache_enabled = true;
+              cache_ttl_min = 300;
+              cache_ttl_max = 72000;
+              cache_optimistic = true;
+              enable_dnssec = false;
+              ratelimit = 0;
               upstream_dns = [
-                "127.0.0.1:5335"
+                "quic://dns.nextdns.io"
+                "tls://dns.quad9.net"
+                "https://cloudflare-dns.com/dns-query"
+                "tls://unfiltered.adguard-dns.com"
               ];
               bootstrap_dns = [
+                "9.9.9.9"
                 "1.1.1.1"
+                "1.0.0.1"
+                "2606:4700:4700::1111"
+                "2606:4700:4700::1001"
                 "8.8.8.8"
+                "8.8.4.4"
+                "2001:4860:4860::8888"
+                "2001:4860:4860::8844"
+                "9.9.9.9"
+                "149.112.112.112"
+                "2620:fe::fe"
+                "2620:fe::9"
+                "127.0.0.1:5335"
               ];
               private_reverse_dns_upstream = [
                 "127.0.0.1:5335"
               ];
-              upstream_mode = "parallel";
-              local_domain_name = "${hl.domain}";
-              cache_enabled = true;
-              cache_ttl_min = 3600;
-              cache_ttl_max = 86400;
-              enable_dnssec = true;
-              ratelimit = 0;
             };
 
             filters = [

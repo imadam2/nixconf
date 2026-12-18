@@ -42,12 +42,6 @@ in
         hardware.info = "Server at other house";
       };
 
-      services.jellyfin = {
-        enable = true;
-        openFirewall = true;
-        cacheDir = "/var/lib/jellyfin/cache";
-      };
-
       preservation = {
         enable = true;
         preserveAt."/persist" = {
@@ -60,12 +54,6 @@ in
             "/var/lib/private/AdGuardHome"
             "/var/lib/unbound"
             "/var/log"
-            {
-              directory = "/var/lib/jellyfin";
-              user = "jellyfin";
-              group = "jellyfin";
-              mode = "0700";
-            }
           ];
           files = [
             "/etc/ssh/ssh_host_ed25519_key"

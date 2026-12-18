@@ -27,10 +27,6 @@ in
             "usbhid"
             "uas"
             "sd_mod"
-
-            "virtio_pci"
-            "sr_mod"
-            "virtio_blk"
           ];
         };
       };

@@ -6,9 +6,11 @@
       imports = [
         inputs.mangowm.nixosModules.mango
       ];
+
       programs.mango = {
         enable = true;
       };
+
       xdg.portal = {
         enable = true;
         wlr = {
@@ -22,6 +24,7 @@
             };
           };
         };
+
         config = {
           mango = {
             default = [ "gtk" ];
@@ -29,10 +32,12 @@
             "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
           };
         };
+
         extraPortals = [
           pkgs.xdg-desktop-portal-wlr
           pkgs.xdg-desktop-portal-gtk
         ];
+
         config = {
           common = {
             default = [

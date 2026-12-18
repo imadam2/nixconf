@@ -38,7 +38,7 @@
             extraConfig = "reverse_proxy \"${glados}:8096\"";
           };
 
-          "adguard_akeno.${hl.domain}" = {
+          "adguard-akeno.${hl.domain}" = {
             useACMEHost = "${hl.domain}";
             extraConfig = "reverse_proxy \"${akeno}:3000\"";
           };

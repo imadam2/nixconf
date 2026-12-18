@@ -24,8 +24,6 @@ in
 
   flake.nixosModules."${hostname}Configuration" =
     {
-      pkgs,
-      lib,
       ...
     }:
     {
@@ -39,16 +37,6 @@ in
       services = {
         qemuGuest.enable = true;
         openssh.enable = true;
-      };
-
-      boot = {
-        kernelPackages = lib.mkForce pkgs.linuxPackages_6_18;
-        supportedFilesystems = [ "zfs" ];
-
-        zfs = {
-          forceImportRoot = true;
-          devNodes = "/dev";
-        };
       };
     };
 }

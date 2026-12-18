@@ -13,8 +13,7 @@
 | kurisu  | ThinkCentre M93p   |
 | mayuri  | Ryzen Main Desktop |
 | ritsuko | Other Ryzen PC     |
-| unit-00 | ThinkPad X230 #1   |
-| unit-01 | ThinkPad X230 #2   |
+| shinobu | ThinkPad X230      |
 | vm      | generic vm host    |
 
 ---
