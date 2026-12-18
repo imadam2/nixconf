@@ -12,6 +12,7 @@ keys:
   - &vm_host age1amf3m46p876sdaxvsnm0yucz07lzgur4hl0jxxnn9l2grsree3ysmjk9lj
   - &proxmox_nixos_host age140gzt72lwcef5c0uskhq7s9edzk43f8h34cwq5h2hj4tlxjqn4jqjzxwf8
   - &mayuri-NixOSVM_host age1kl7nnzqh5hur5xjegzuapcj5wr67pfnt75va3wcstkxzvkmny3tqf4evs6
+  - &mayuriNixOS_host age1tu492vphx5newv5ngpnh56auka6t5aat0jp4hwcea3xxh5lc8avs9tzqr9
 
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|enc)$
@@ -30,3 +31,4 @@ creation_rules:
             - *vm_host
             - *proxmox_nixos_host
             - *mayuri-NixOSVM_host
+            - *mayuriNixOS_host
