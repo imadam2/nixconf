@@ -31,6 +31,56 @@ in
             http = {
               address = "0.0.0.0:${toString port}";
             };
+            filtering = {
+              rewrites_enabled = true;
+              rewrites = [
+                {
+                  domain = "glados.elpsy.moe";
+                  answer = "10.1.10.3";
+                  enabled = true;
+                }
+                {
+                  domain = "mayuri.elpsy.moe";
+                  answer = "10.1.10.22";
+                  enabled = true;
+                }
+                {
+                  domain = "illyasviel.elpsy.moe";
+                  answer = "10.1.10.36";
+                  enabled = true;
+                }
+                {
+                  domain = "kurisu.elpsy.moe";
+                  answer = "10.1.10.54";
+                  enabled = true;
+                }
+                {
+                  domain = "pikvm.elpsy.moe";
+                  answer = "10.1.10.150";
+                  enabled = true;
+                }
+                {
+                  domain = "misato.elpsy.moe";
+                  answer = "10.1.10.190";
+                  enabled = true;
+                }
+                {
+                  domain = "ritsuko.elpsy.moe";
+                  answer = "10.1.10.209";
+                  enabled = true;
+                }
+                {
+                  domain = "wled-bedroom.elpsy.moe";
+                  answer = "10.1.20.244";
+                  enabled = true;
+                }
+                {
+                  domain = "mayuriNixOS.elpsy.moe";
+                  answer = "10.1.20.101";
+                  enabled = true;
+                }
+              ];
+            };
             dns = {
               bind_hosts = [ "0.0.0.0" ];
               port = 53;

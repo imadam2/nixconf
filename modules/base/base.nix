@@ -29,6 +29,8 @@
         ssh.extraConfig = ''
           Host akeno
             HostName akeno.tailbcaf4e.ts.net
+          Host mayurinixos
+            HostName 192.168.122.44
         '';
       };
 
@@ -118,6 +120,10 @@
 
       services = {
         fstrim.enable = true;
+        openssh = {
+          enable = true;
+          settings.PasswordAuthentication = false;
+        };
         resolved = {
           enable = true;
           settings.Resolve = {
@@ -142,6 +148,7 @@
         curl
         dix
         dust
+        dysk
         gdu
         just
         killall

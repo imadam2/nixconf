@@ -185,6 +185,11 @@ in
                       type = "server-stats";
                       servers = [
                         {
+                          type = "remote";
+                          name = "glados";
+                          url = "http://${hl.gladosIP}:27973";
+                        }
+                        {
                           type = "local";
                           name = "kurisu";
                           mountpoints = {
@@ -192,16 +197,6 @@ in
                               name = "Root";
                             };
                           };
-                        }
-                        {
-                          type = "remote";
-                          name = "glados";
-                          url = "http://${hl.gladosIP}:27973";
-                          #  mountpoints = {
-                          #    "/mnt/user" = {
-                          #      name = "Storage";
-                          #    };
-                          #  };
                         }
                       ];
                     }

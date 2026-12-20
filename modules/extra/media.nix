@@ -44,7 +44,6 @@
             adblock
             hidePodcasts
             keyboardShortcut
-            shuffle
           ];
           theme = lib.mkForce spicePkgs.themes.text;
           colorScheme = lib.mkForce "CatppuccinMocha";

@@ -32,9 +32,5 @@ in
         hostName = "${hostname}";
         hostId = "716cee0b";
       };
-      services.openssh = {
-        enable = true;
-        settings.PasswordAuthentication = false;
-      };
     };
 }

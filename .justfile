@@ -24,7 +24,7 @@ up host="":
   if [ -z "{{host}}" ]; then
     nh os switch ~/nixconf
   else
-    nh os switch ~/nixconf -H {{host}} --target-host {{host}} --ask
+    nh os switch ~/nixconf -H {{host}} --target-host {{host}} --ask --elevation-program=passwordless
     ssh {{host}} 'cd ~/nixconf && git pull'
   fi
 
@@ -87,7 +87,6 @@ deploy host ip persist="":
   sops updatekeys -y secrets/homelab.yaml
 
   git commit -m "sops: add {{host}}" -- .sops.yaml secrets/ || true
-  git push
 
   git clone "$repo" "$homedir/nixconf"
   git -C "$homedir/nixconf" remote set-url origin "{{url}}"

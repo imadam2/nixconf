@@ -36,7 +36,6 @@ in
 
       services = {
         qemuGuest.enable = true;
-        openssh.enable = true;
       };
     };
 }

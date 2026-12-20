@@ -346,11 +346,12 @@
           enable = true;
           settings = {
             "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
-            #logo = {
-            #  source = "${config.my.homeDir}/nixconf/assets/pfp2.jpg";
-            #  type = "sixel";
-            #  width = 24;
-            #};
+            logo = {
+              source = "nixos_small";
+              padding = {
+                right = 5;
+              };
+            };
             display = {
               separator = "  ";
               color.keys = "blue";
@@ -360,15 +361,8 @@
               };
             };
             modules = [
-              "break"
-              {
-                type = "title";
-                color = {
-                  user = "green";
-                  at = "red";
-                  host = "blue";
-                };
-              }
+              "title"
+              "separator"
               "os"
               "host"
               "kernel"

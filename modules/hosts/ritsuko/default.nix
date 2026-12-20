@@ -41,7 +41,6 @@ in
       powerManagement.cpuFreqGovernor = "performance";
 
       services = {
-        openssh.enable = true;
         hypridle.enable = lib.mkForce false;
         xserver.videoDrivers = [ "nvidia" ];
       };

@@ -26,6 +26,7 @@ in
           device = "/dev/disk/by-id/ata-ST16000NM000J-2TW103_ZR5133ZK-part1";
           fsType = "xfs";
         };
+
         "/mnt/disk2" = {
           device = "/dev/disk/by-id/ata-ST12000NM000J-2TY103_ZV707NAW-part1";
           fsType = "xfs";
