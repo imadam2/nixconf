@@ -15,6 +15,7 @@
 | ritsuko | Other Ryzen PC     |
 | shinobu | ThinkPad X230      |
 | vm      | generic vm host    |
+| yui     | Dell R730          |
 
 ---
 

@@ -15,6 +15,7 @@ in
 
       gaming
       osu
+      nfsYui
       profileDesktop
       tailscale
       virtualization

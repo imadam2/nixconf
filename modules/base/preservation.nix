@@ -10,6 +10,13 @@
       ];
 
       sops.age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
+      services.openssh.hostKeys = [
+        {
+          path = "/persist/etc/ssh/ssh_host_ed25519_key";
+          type = "ed25519";
+        }
+      ];
+
       systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
 
       security.sudo.extraConfig = ''
@@ -38,7 +45,12 @@
             "/var/lib/NetworkManager"
             "/var/lib/bluetooth"
             "/var/lib/fwupd"
+            "/var/lib/systemd"
             "/var/log"
+            {
+              directory = "/var/lib/nixos";
+              inInitrd = true;
+            }
             # "/var/lib/acme"
             # "/var/lib/caddy"
             # "/var/lib/immich"
