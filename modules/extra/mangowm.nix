@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.nixosModules.mangowm =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       imports = [
         inputs.mangowm.nixosModules.mango
@@ -18,7 +18,7 @@
           settings = {
             screencast = {
               chooser_type = "dmenu";
-              chooser_cmd = "/etc/profiles/per-user/ye/bin/noctalia dmenu -p 'Select Screen'";
+              chooser_cmd = "/etc/profiles/per-user/${config.my.username}/bin/noctalia dmenu -p 'Select Screen'";
               max_fps = "60";
               force_mod_linear = true;
             };

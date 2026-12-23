@@ -4,6 +4,7 @@
     { pkgs, ... }:
     {
       programs.fish.enable = true;
+      services.gvfs.enable = true;
 
       environment.systemPackages = with pkgs; [
         btop
@@ -54,6 +55,7 @@
           enable = true;
           enableFishIntegration = true;
           shellWrapperName = "y";
+          initLua = ''require("gvfs"):setup()'';
           plugins = with pkgs.yaziPlugins; {
             compress.package = compress;
             convert.package = convert;
@@ -69,7 +71,7 @@
             };
           };
           settings = {
-            manager = {
+            mgr = {
               linemode = "size";
               show_symlink = true;
               sort_by = "natural";
@@ -89,7 +91,7 @@
             {
               on = [
                 "M"
-                "m"
+                "j"
               ];
               run = "plugin gvfs -- select-then-mount --jump";
               desc = "Select device to mount and jump to its mount point";
@@ -121,7 +123,7 @@
             {
               on = [
                 "M"
-                "U"
+                "F"
               ];
               run = "plugin gvfs -- select-then-unmount --eject --force";
               desc = "Select device then force to eject/unmount";
@@ -161,7 +163,7 @@
             {
               on = [
                 "g"
-                "m"
+                "M"
               ];
               run = "plugin gvfs -- jump-to-device --automount";
               desc = "Automount then select device to jump to its mount point";
@@ -173,17 +175,6 @@
               ];
               run = "plugin gvfs -- jump-back-prev-cwd";
               desc = "Jump back to the position before jumped to device";
-            }
-            {
-              on = [
-                "m"
-                "a"
-              ];
-              run = [
-                "plugin yamb -- save"
-                "plugin gvfs -- automount-when-cd"
-              ];
-              desc = "Add bookmark and enable automount when cd";
             }
             {
               on = [
@@ -302,7 +293,10 @@
                 }
               )
               {
-                "/media/NAS/" = [ "n" ];
+                "/media/NAS/" = [
+                  "n"
+                  "n"
+                ];
                 "/media/NAS/storage/Pictures/Screenshots/" = [
                   "n"
                   "s"
@@ -413,18 +407,11 @@
             end
             function fish_mode_prompt
             end
-            function y
-            	set tmp (mktemp -t "yazi-cwd.XXXXXX")
-            	yazi $argv --cwd-file="$tmp"
-            	if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
-            		builtin cd -- "$cwd"
-            	end
-            	rm -f -- "$tmp"
-            end
           '';
           functions = {
             fish_prompt = {
               body = ''
+                set -l last_status  $status
                 set -l mocha_blue   \e\[38\;2\;137\;180\;250m
                 set -l mocha_green  \e\[38\;2\;166\;227\;161m
                 set -l mocha_red    \e\[38\;2\;243\;139\;168m
@@ -468,7 +455,7 @@
             "gpp" = "git pull";
 
             "yt" = "yt-dlp --embed-metadata -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/mp4'";
-            "yta" = "yt -x -f bestaudio/best";
+            "yta" = "yt-dlp -x -f bestaudio/best";
             "ffmpeg" = "ffmpeg -hide_banner";
 
             "ls" = "eza --group-directories-first --icons always";

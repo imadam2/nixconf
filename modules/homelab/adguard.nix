@@ -35,47 +35,47 @@ in
               rewrites_enabled = true;
               rewrites = [
                 {
-                  domain = "glados.elpsy.moe";
+                  domain = "glados.${config.my.domain}";
                   answer = "10.1.10.3";
                   enabled = true;
                 }
                 {
-                  domain = "mayuri.elpsy.moe";
+                  domain = "mayuri.${config.my.domain}";
                   answer = "10.1.10.22";
                   enabled = true;
                 }
                 {
-                  domain = "illyasviel.elpsy.moe";
+                  domain = "illyasviel.${config.my.domain}";
                   answer = "10.1.10.36";
                   enabled = true;
                 }
                 {
-                  domain = "kurisu.elpsy.moe";
+                  domain = "kurisu.${config.my.domain}";
                   answer = "10.1.10.54";
                   enabled = true;
                 }
                 {
-                  domain = "pikvm.elpsy.moe";
+                  domain = "pikvm.${config.my.domain}";
                   answer = "10.1.10.150";
                   enabled = true;
                 }
                 {
-                  domain = "misato.elpsy.moe";
+                  domain = "misato.${config.my.domain}";
                   answer = "10.1.10.190";
                   enabled = true;
                 }
                 {
-                  domain = "ritsuko.elpsy.moe";
+                  domain = "ritsuko.${config.my.domain}";
                   answer = "10.1.10.209";
                   enabled = true;
                 }
                 {
-                  domain = "wled-bedroom.elpsy.moe";
+                  domain = "wled-bedroom.${config.my.domain}";
                   answer = "10.1.20.244";
                   enabled = true;
                 }
                 {
-                  domain = "mayuriNixOS.elpsy.moe";
+                  domain = "mayuriNixOS.${config.my.domain}";
                   answer = "10.1.20.101";
                   enabled = true;
                 }

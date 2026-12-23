@@ -47,9 +47,7 @@
           home = config.my.homeDir;
           shell = pkgs.fish;
           hashedPasswordFile = config.sops.secrets.password.path;
-          openssh.authorizedKeys.keys = [
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINWKYIrwL21t4Q/hbGUmLuVFOb1b77OHjbL0vqSo13kc ye@atlas"
-          ];
+          openssh.authorizedKeys.keys = config.my.sshKeys;
           extraGroups = [
             "wheel"
             "networkmanager"
@@ -77,13 +75,11 @@
           substituters = [
             "https://cache.nixos.org"
             "https://nix-community.cachix.org"
-            "https://hyprland.cachix.org"
             "https://noctalia.cachix.org"
           ];
           trusted-public-keys = [
             "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
           extra-substituters = [

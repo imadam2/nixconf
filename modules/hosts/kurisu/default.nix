@@ -8,34 +8,20 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations."${hostname}" = inputs.nixpkgs.lib.nixosSystem {
-    modules = with self.nixosModules; [
-      self.nixosModules."${hostname}Configuration"
-      self.nixosModules."${hostname}Hardware"
-      self.nixosModules."${hostname}Disko"
-
-      adguardhome
-      caddy
-      caddyVhosts
-      glance
-      homeassistant
-      nfs
-      profileServer
-      shareUser
-      unbound
-      unifi
-      uptime-kuma
-      vaultwarden
-      (
-        { config, ... }:
-        {
-          home-manager.users.${config.my.username}.imports = with self.homeModules; [
-            profileServer
-          ];
-        }
-      )
-    ];
-  };
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
+    "adguardhome"
+    "caddy"
+    "caddyVhosts"
+    "glance"
+    "homeassistant"
+    "nfs"
+    "profileServer"
+    "shareUser"
+    "unbound"
+    "unifi"
+    "uptime-kuma"
+    "vaultwarden"
+  ];
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:

@@ -1,38 +1,21 @@
 {
   self,
-  inputs,
   ...
 }:
 let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations."${hostname}" = inputs.nixpkgs.lib.nixosSystem {
-    modules = with self.nixosModules; [
-      self.nixosModules."${hostname}Configuration"
-      self.nixosModules."${hostname}Hardware"
-      self.nixosModules."${hostname}Disko"
-
-      gaming
-      osu
-      nfsYui
-      profileDesktop
-      tailscale
-      virtualization
-      (
-        { config, ... }:
-        {
-          home-manager.users.${config.my.username}.imports = with self.homeModules; [
-            discord
-            gaming
-            obs
-            osu
-            profileDesktop
-          ];
-        }
-      )
-    ];
-  };
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
+    "discord"
+    "gaming"
+    "obs"
+    "osu"
+    "nfsYui"
+    "profileDesktop"
+    "tailscale"
+    "virtualization"
+  ];
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:
@@ -43,6 +26,9 @@ in
       };
 
       environment.systemPackages = with pkgs; [
+        ffmpeg-full
+        libva-utils
+        mesa-demos
         immich-machine-learning
         v4l-utils
       ];
@@ -72,14 +58,9 @@ in
         kernelParams = [
           "amd_iommu=on"
           "iommu=pt"
-          "pcie_aspm=off"
           "mitigations=off"
           "amd_pstate=active"
         ];
-        extraModprobeConfig = ''
-          options amdgpu ppfeaturemask=0xffffffff
-          options amdgpu overdrive=1
-        '';
       };
 
       services = {
@@ -103,16 +84,14 @@ in
 
       hardware = {
         cpu.amd.updateMicrocode = true;
+        amdgpu.overdrive.enable = true;
         graphics = {
           enable = true;
           enable32Bit = true;
           extraPackages = with pkgs; [
-            ffmpeg-full
             libva
-            libva-utils
             libva-vdpau-driver
             libvdpau-va-gl
-            mesa-demos
             rocmPackages.clr.icd
           ];
           extraPackages32 = with pkgs.pkgsi686Linux; [

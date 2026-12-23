@@ -3,30 +3,19 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = inputs.nixpkgs.lib.nixosSystem {
-    modules = with self.nixosModules; [
-      self.nixosModules."${hostname}Configuration"
-      self.nixosModules."${hostname}Hardware"
-      self.nixosModules."${hostname}Disko"
-      inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
-
-      profileDesktop
-      preservation
-      (
-        { config, ... }:
-        {
-          home-manager.users.${config.my.username}.imports = with self.homeModules; [
-            discord
-            profileDesktop
-          ];
-        }
-      )
-    ];
-  };
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
+    "discord"
+    "preservation"
+    "profileDesktop"
+  ];
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:
     {
+      imports = [
+        inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
+      ];
+
       networking = {
         hostName = "${hostname}";
         hostId = "544b7097";

@@ -130,7 +130,7 @@
               margin_ends = 0;
               padding = 0;
               panel_overlap = 0;
-              position = "bottom";
+              position = "top";
               radius = 0;
               shadow = false;
               thickness = 25;

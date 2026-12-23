@@ -6,7 +6,7 @@
       options.homelab = {
         domain = lib.mkOption {
           type = lib.types.str;
-          default = "elpsy.moe";
+          default = config.my.domain;
         };
         gladosIP = lib.mkOption {
           type = lib.types.str;

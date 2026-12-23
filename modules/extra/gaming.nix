@@ -1,9 +1,11 @@
 { ... }:
 {
   flake.nixosModules.gaming =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       hardware.steam-hardware.enable = true;
+
+      users.users.${config.my.username}.extraGroups = [ "gamemode" ];
 
       services = {
         sunshine = {

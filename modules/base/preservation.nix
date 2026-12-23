@@ -2,6 +2,7 @@
 {
   flake.nixosModules.preservation =
     {
+      config,
       ...
     }:
     {
@@ -14,6 +15,10 @@
         {
           path = "/persist/etc/ssh/ssh_host_ed25519_key";
           type = "ed25519";
+        }
+        {
+          path = "/persist/etc/ssh/ssh_host_mldsa_ed25519_key";
+          type = "mldsa44-ed25519";
         }
       ];
 
@@ -69,14 +74,20 @@
             # "/var/lib/vaultwarden"
           ];
           files = [
-            "/etc/ssh/ssh_host_ed25519_key"
-            "/etc/ssh/ssh_host_ed25519_key.pub"
+            {
+              file = "/etc/ssh/ssh_host_ed25519_key";
+              mode = "0600";
+            }
+            {
+              file = "/etc/ssh/ssh_host_ed25519_key.pub";
+              mode = "0644";
+            }
             {
               file = "/etc/machine-id";
               inInitrd = true;
             }
           ];
-          users.ye = {
+          users.${config.my.username} = {
             directories = [
               "Documents"
               "Pictures"

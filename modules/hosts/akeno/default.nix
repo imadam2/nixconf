@@ -1,33 +1,18 @@
 {
   self,
-  inputs,
   ...
 }:
 let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations."${hostname}" = inputs.nixpkgs.lib.nixosSystem {
-    modules = with self.nixosModules; [
-      self.nixosModules."${hostname}Configuration"
-      self.nixosModules."${hostname}Hardware"
-      self.nixosModules."${hostname}Disko"
-
-      adguardhome
-      preservation
-      profileServer
-      tailscale
-      unbound
-      (
-        { config, ... }:
-        {
-          home-manager.users.${config.my.username}.imports = with self.homeModules; [
-            profileServer
-          ];
-        }
-      )
-    ];
-  };
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
+    "adguardhome"
+    "preservation"
+    "profileServer"
+    "tailscale"
+    "unbound"
+  ];
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:

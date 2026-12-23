@@ -60,9 +60,7 @@ in
           users.users = {
             root = {
               initialPassword = "nixos";
-              openssh.authorizedKeys.keys = [
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINWKYIrwL21t4Q/hbGUmLuVFOb1b77OHjbL0vqSo13kc ye@atlas"
-              ];
+              openssh.authorizedKeys.keys = config.my.sshKeys;
             };
             ${config.my.username} = {
               isNormalUser = true;

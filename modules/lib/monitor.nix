@@ -26,7 +26,7 @@
             notify-send "Monitor" "DP-1 → 1080p @ 320hz"
           else
             wlr-randr --output DP-1 --mode 3840x2160@160 --pos 0,1440
-            wlr-randr --output DP-2 --mode 3440x1440@165 200,0
+            wlr-randr --output DP-2 --mode 3440x1440@165 --pos 200,0
             echo "4k" > "$STATE_FILE"
             notify-send "Monitor" "DP-1 → 4K @ 160hz"
           fi

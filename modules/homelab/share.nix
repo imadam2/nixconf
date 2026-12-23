@@ -44,11 +44,8 @@
               interfaces = "lo enp4s0";
               "browseable" = "yes";
               "client min protocol" = "core";
-              "server min protocol" = "core";
+              "server min protocol" = "SMB2";
               "passwd program" = "/run/wrappers/bin/passwd %u";
-              "lanman auth" = "yes";
-              "client lanman auth" = "yes";
-              "client plaintext auth" = "yes";
               "ntlm auth" = "yes";
               "bind interfaces only" = "yes";
             };
@@ -57,16 +54,14 @@
               writeable = "true";
               browseable = "yes";
               "read only" = "yes";
-              "guest ok" = "yes";
-              "guest account" = "ye";
+              "guest ok" = "no";
             };
             storage = {
               path = "${hl.storageDir}";
               writeable = "true";
               browseable = "yes";
               "read only" = "no";
-              "guest ok" = "yes";
-              "guest account" = "ye";
+              "guest ok" = "no";
             };
           };
         };
