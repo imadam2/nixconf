@@ -31,22 +31,12 @@ in
         enable = true;
         preserveAt."/persist" = {
           directories = [
-            "/etc/NetworkManager/system-connections"
-            "/var/lib/NetworkManager"
             "/var/lib/tailscale"
-            "/var/lib/bluetooth"
             "/var/lib/fwupd"
             "/var/lib/private/AdGuardHome"
             "/var/lib/unbound"
-            "/var/log"
           ];
           files = [
-            "/etc/ssh/ssh_host_ed25519_key"
-            "/etc/ssh/ssh_host_ed25519_key.pub"
-            {
-              file = "/etc/machine-id";
-              inInitrd = true;
-            }
           ];
         };
       };

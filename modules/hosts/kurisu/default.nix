@@ -1,7 +1,5 @@
 {
-  lib,
   self,
-  inputs,
   ...
 }:
 let
@@ -45,16 +43,16 @@ in
 
       hardware = {
         cpu.intel.updateMicrocode = true;
+        enableAllFirmware = true;
         graphics = {
           enable = true;
+          enable32Bit = true;
           extraPackages = with pkgs; [
             intel-vaapi-driver
             libvdpau-va-gl
             intel-media-driver
           ];
-          enable32Bit = true;
         };
-        enableAllFirmware = true;
       };
     };
 }
