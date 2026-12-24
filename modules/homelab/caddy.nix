@@ -81,6 +81,7 @@ in
       services = {
         ${service} = {
           enable = true;
+          openFirewall = true;
           user = "${hl.acme.user}";
           group = "${hl.acme.group}";
           virtualHosts = lib.mapAttrs' mkVhost (lib.filterAttrs (_: s: s.host != null) services');
