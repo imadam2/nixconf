@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ self, inputs, ... }:
 {
   flake.homeModules.noctalia =
     {
@@ -27,7 +27,7 @@
             colorScheme = "stylix";
           };
           shell = {
-            avatar_path = "${osConfig.my.homeDir}/nixconf/assets/pfp.jpg";
+            avatar_path = "${self}assets/pfp.png";
             corner_radius_scale = 0;
             font_family = lib.mkForce "IosevkaTerm NFM SemiBold";
             screen_time_enabled = true;
@@ -102,7 +102,6 @@
           wallpaper = {
             directory = "${wallpaperDir}";
             default = {
-              path = "${wallpaperDir}";
             };
           };
           bar = {

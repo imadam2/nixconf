@@ -1,6 +1,6 @@
 # my nixos config for (almost) every pc i own
 
-![mayuri desktop](desk.png)
+![mayuri desktop](assets/desk.png)
 
 ## hosts
 
@@ -39,34 +39,34 @@
 
 ### akeno
 
-| Icon | Name | Description | Category |
-| --- | --- | --- | --- |
+| Icon                                                                                               | Name         | Description   | Category |
+| -------------------------------------------------------------------------------------------------- | ------------ | ------------- | -------- |
 | <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home.svg' width=32 height=32> | AdGuard Home | DNS Adblocker | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/unbound.svg' width=32 height=32> | Unbound | DNS Resolver | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/unbound.svg' width=32 height=32>      | Unbound      | DNS Resolver  | Services |
 
 ### glados
 
-| Icon | Name | Description | Category |
-| --- | --- | --- | --- |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/flaresolverr.svg' width=32 height=32> | Flaresolverr | Solves Cloudflare captchas | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich.svg' width=32 height=32> | Immich | Self-hosted photo and video management | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/jellyfin.svg' width=32 height=32> | Jellyfin | The Free Software Media System | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/prowlarr.svg' width=32 height=32> | Prowlarr | PVR indexer | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/qbittorrent.svg' width=32 height=32> | qBittorrent | Torrent client | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/radarr.svg' width=32 height=32> | Radarr | Movie collection manager | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/seerr.svg' width=32 height=32> | Seerr | Media request and discovery manager | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/slskd.svg' width=32 height=32> | Slskd | Web-based Soulseek client | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/sonarr.svg' width=32 height=32> | Sonarr | TV show collection manager | Media |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/syncthing.svg' width=32 height=32> | Syncthing | Syncs things | Services |
+| Icon                                                                                               | Name         | Description                            | Category |
+| -------------------------------------------------------------------------------------------------- | ------------ | -------------------------------------- | -------- |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/flaresolverr.svg' width=32 height=32> | Flaresolverr | Solves Cloudflare captchas             | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich.svg' width=32 height=32>       | Immich       | Self-hosted photo and video management | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/jellyfin.svg' width=32 height=32>     | Jellyfin     | The Free Software Media System         | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/prowlarr.svg' width=32 height=32>     | Prowlarr     | PVR indexer                            | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/qbittorrent.svg' width=32 height=32>  | qBittorrent  | Torrent client                         | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/radarr.svg' width=32 height=32>       | Radarr       | Movie collection manager               | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/seerr.svg' width=32 height=32>        | Seerr        | Media request and discovery manager    | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/slskd.svg' width=32 height=32>        | Slskd        | Web-based Soulseek client              | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/sonarr.svg' width=32 height=32>       | Sonarr       | TV show collection manager             | Media    |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/syncthing.svg' width=32 height=32>    | Syncthing    | Syncs things                           | Services |
 
 ### kurisu
 
-| Icon | Name | Description | Category |
-| --- | --- | --- | --- |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home.svg' width=32 height=32> | AdGuard Home | DNS Adblocker | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/caddy.svg' width=32 height=32> | Caddy | Reverse Proxy | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/glance.svg' width=32 height=32> | Glance | Landing page | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/home-assistant.svg' width=32 height=32> | Home Assistant | Home automation | Services |
+| Icon                                                                                                 | Name             | Description                      | Category |
+| ---------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------- | -------- |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/adguard-home.svg' width=32 height=32>   | AdGuard Home     | DNS Adblocker                    | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/caddy.svg' width=32 height=32>          | Caddy            | Reverse Proxy                    | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/glance.svg' width=32 height=32>         | Glance           | Landing page                     | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/home-assistant.svg' width=32 height=32> | Home Assistant   | Home automation                  | Services |
 | <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/ubiquiti-unifi.svg' width=32 height=32> | Unifi Controller | Controller for Ubiquiti products | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/uptime-kuma.svg' width=32 height=32> | Uptime Kuma | Tells me if things are broken | Services |
-| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/vaultwarden.svg' width=32 height=32> | Vaultwarden | Password manager | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/uptime-kuma.svg' width=32 height=32>    | Uptime Kuma      | Tells me if things are broken    | Services |
+| <img src='https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/vaultwarden.svg' width=32 height=32>    | Vaultwarden      | Password manager                 | Services |
