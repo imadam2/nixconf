@@ -1,13 +1,42 @@
-{ ... }:
+{
+  self,
+  lib,
+  config,
+  ...
+}:
 let
   service = "glance";
+  port = 8090;
+  deployed = lib.concatMap (s: s.features or [ ]) (lib.attrValues self.nixosConfigurations);
+  shown = lib.filterAttrs (
+    name: _: lib.elem name deployed || !(self.nixosModules ? ${name})
+  ) config.homelabServices;
 in
 {
+  homelabServices.glance = {
+    title = "Glance";
+    description = "Landing page";
+    repo = "glanceapp/glance";
+    host = "kurisu";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let
       hl = config.homelab;
-      port = 8090;
+
+      sites =
+        group:
+        lib.mapAttrsToList (name: s: {
+          title = s.title;
+          url = "https://${name}.${hl.domain}";
+          icon = "sh:${s.icon}";
+        }) (lib.filterAttrs (_: s: s.dashboard == group) shown);
+
+      releases = [
+      ]
+      ++ lib.filter (r: r != null) (lib.mapAttrsToList (_: s: s.repo) shown);
     in
     {
       stylix.targets.glance.enable = false;
@@ -203,73 +232,12 @@ in
                     {
                       type = "monitor";
                       title = "Media";
-                      sites = [
-                        {
-                          title = "Jellyfin";
-                          url = "https://jellyfin.${hl.domain}";
-                          icon = "sh:jellyfin";
-                        }
-                        {
-                          title = "Immich";
-                          url = "https://immich.${hl.domain}";
-                          icon = "sh:immich";
-                        }
-                        {
-                          title = "Seerr";
-                          url = "https://seerr.${hl.domain}";
-                          icon = "sh:seerr";
-                        }
-                        {
-                          title = "Radarr";
-                          url = "https://radarr.${hl.domain}";
-                          icon = "sh:radarr";
-                        }
-                        {
-                          title = "Sonarr";
-                          url = "https://sonarr.${hl.domain}";
-                          icon = "sh:sonarr";
-                        }
-                        {
-                          title = "Prowlarr";
-                          url = "https://prowlarr.${hl.domain}";
-                          icon = "sh:prowlarr";
-                        }
-                        {
-                          title = "qBittorrent";
-                          url = "https://qbittorrent.${hl.domain}";
-                          icon = "sh:qbittorrent";
-                        }
-                        {
-                          title = "FlareSolverr";
-                          url = "https://flaresolverr.${hl.domain}";
-                          icon = "sh:flaresolverr";
-                        }
-                        {
-                          title = "Slskd";
-                          url = "https://slskd.${hl.domain}";
-                          icon = "sh:slskd";
-                        }
-                      ];
+                      sites = sites "Media";
                     }
                     {
                       type = "monitor";
                       title = "Cloud";
-                      sites = [
-                        {
-                          title = "Home Assistant";
-                          url = "https://homeassistant.${hl.domain}";
-                          icon = "sh:home-assistant";
-                        }
-                        {
-                          title = "Vaultwarden";
-                          url = "https://vaultwarden.${hl.domain}";
-                          icon = "sh:vaultwarden";
-                        }
-                        {
-                          title = "Syncthing";
-                          url = "https://syncthing.${hl.domain}";
-                          icon = "sh:syncthing";
-                        }
+                      sites = sites "Cloud" ++ [
                         {
                           title = "Zigbee2MQTT";
                           url = "https://zigbee2mqtt.${hl.domain}";
@@ -280,43 +248,7 @@ in
                     {
                       type = "monitor";
                       title = "Network";
-                      sites = [
-                        {
-                          title = "AdGuard Home";
-                          url = "https://adguardhome.${hl.domain}";
-                          icon = "sh:adguard-home";
-                        }
-                        {
-                          title = "AdGuard Home (akeno)";
-                          url = "https://adguard_akeno.${hl.domain}";
-                          icon = "sh:adguard-home";
-                        }
-                        {
-                          title = "UniFi";
-                          url = "https://unifi.${hl.domain}";
-                          icon = "sh:ubiquiti-unifi";
-                        }
-                        {
-                          title = "Uptime Kuma";
-                          url = "https://uptime-kuma.${hl.domain}";
-                          icon = "sh:uptime-kuma";
-                        }
-                        {
-                          title = "OPNSense";
-                          url = "https://opnsense.${hl.domain}";
-                          icon = "sh:opnsense";
-                        }
-                        {
-                          title = "Proxmox";
-                          url = "https://proxmox.${hl.domain}";
-                          icon = "sh:proxmox";
-                        }
-                        {
-                          title = "PiKVM";
-                          url = "https://pikvm.${hl.domain}";
-                          icon = "sh:pikvm";
-                        }
-                      ];
+                      sites = sites "Network";
                     }
                   ];
                 }
@@ -326,23 +258,7 @@ in
                     {
                       type = "releases";
                       show-source-icon = true;
-                      repositories = [
-                        "nixos/nixpkgs"
-                        "jellyfin/jellyfin"
-                        "immich-app/immich"
-                        "seerr-team/seerr"
-                        "radarr/radarr"
-                        "sonarr/sonarr"
-                        "prowlarr/prowlarr"
-                        "qbittorrent/qbittorrent"
-                        "flaresolverr/flaresolverr"
-                        "slskd/slskd"
-                        "home-assistant/core"
-                        "dani-garcia/vaultwarden"
-                        "louislam/uptime-kuma"
-                        "adguardteam/adguardhome"
-                        "glanceapp/glance"
-                      ];
+                      repositories = releases;
                     }
                   ];
                 }
@@ -352,13 +268,5 @@ in
         };
       };
 
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy "localhost:${toString port}"
-          '';
-        };
-      };
     };
 }

@@ -6,6 +6,10 @@ default:
 check:
   nix flake check --all-systems --no-build
 
+readme:
+  sed -i '/<!-- homelab -->/q' README.md
+  nix eval --raw .#lib.readme >> README.md
+
 clean: gc
   nix-store --optimize
 

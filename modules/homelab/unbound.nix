@@ -3,6 +3,11 @@ let
   port = 5335;
 in
 {
+  homelabServices.unbound = {
+    title = "Unbound";
+    description = "DNS Resolver";
+  };
+
   flake.nixosModules.unbound =
     { config, ... }:
     let

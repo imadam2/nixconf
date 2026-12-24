@@ -4,6 +4,14 @@ let
   port = 8384;
 in
 {
+  homelabServices.syncthing = {
+    title = "Syncthing";
+    description = "Syncs things";
+    dashboard = "Cloud";
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let

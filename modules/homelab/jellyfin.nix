@@ -4,24 +4,30 @@ let
   port = 8096;
 in
 {
+  homelabServices.jellyfin = {
+    title = "Jellyfin";
+    description = "The Free Software Media System";
+    category = "Media";
+    dashboard = "Media";
+    repo = "jellyfin/jellyfin";
+    host = "glados";
+    inherit port;
+  };
+  homelabServices.jfpub = {
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, pkgs, ... }:
     let
       hl = config.homelab;
     in
     {
-      networking.firewall = {
-        allowedUDPPorts = [
-          port
-        ];
-        allowedTCPPorts = [
-          port
-        ];
-      };
-
       services = {
         ${service} = {
           enable = true;
+          openFirewall = true;
           dataDir = "${hl.appdataDir}/${service}";
           cacheDir = "${hl.appdataDir}/${service}/config/cache";
           configDir = "${hl.appdataDir}/${service}/config";

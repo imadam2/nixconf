@@ -75,8 +75,7 @@
           gap_outer_horizontal = 0;
           gap_outer_vertical = 0;
           no_border_when_single = 1;
-          focus_color = "0x89b4faff";
-          border_color = "0x1e1e2eff";
+          focus_color = "0xcba6f7ff";
           xkb_rules_layout = "gb";
           xkb_rules_options = "ctrl:nocaps";
 

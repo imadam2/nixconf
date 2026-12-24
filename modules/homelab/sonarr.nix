@@ -4,24 +4,26 @@ let
   port = 8989;
 in
 {
+  homelabServices.sonarr = {
+    title = "Sonarr";
+    description = "TV show collection manager";
+    category = "Media";
+    dashboard = "Media";
+    repo = "sonarr/sonarr";
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let
       hl = config.homelab;
     in
     {
-      networking.firewall = {
-        allowedUDPPorts = [
-          port
-        ];
-        allowedTCPPorts = [
-          port
-        ];
-      };
-
       services = {
         ${service} = {
           enable = true;
+          openFirewall = true;
           user = hl.user;
           group = hl.group;
           dataDir = "${hl.appdataDir}/${service}";

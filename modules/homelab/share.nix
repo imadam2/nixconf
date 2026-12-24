@@ -8,13 +8,9 @@
     {
       networking.firewall = {
         allowedUDPPorts = [
-          139
-          445
           2049
         ];
         allowedTCPPorts = [
-          139
-          445
           2049
         ];
       };
@@ -37,6 +33,7 @@
 
         samba = {
           enable = true;
+          openFirewall = true;
           settings = {
             global = {
               workgroup = "WORKGROUP";

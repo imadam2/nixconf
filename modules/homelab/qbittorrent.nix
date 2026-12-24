@@ -2,8 +2,19 @@
 let
   service = "qbittorrent";
   port = 8080;
+  torrentPort = 50000;
 in
 {
+  homelabServices.qbittorrent = {
+    title = "qBittorrent";
+    description = "Torrent client";
+    category = "Media";
+    dashboard = "Media";
+    repo = "qbittorrent/qbittorrent";
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let
@@ -12,10 +23,10 @@ in
     {
       networking.firewall = {
         allowedUDPPorts = [
-          port
+          torrentPort
         ];
         allowedTCPPorts = [
-          port
+          torrentPort
         ];
       };
 
@@ -49,7 +60,7 @@ in
                 MaxUploads = "100";
                 MaxUploadsPerTorrent = "20";
                 PeXEnabled = false;
-                Port = "50000";
+                Port = torrentPort;
                 QueueingSystemEnabled = false;
                 uTPMixedMode = "Proportional";
                 uTPRateLimited = true;

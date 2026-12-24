@@ -1,13 +1,22 @@
 { ... }:
 let
   service = "unifi";
+  port = 8443;
 in
 {
+  homelabServices.unifi = {
+    title = "Unifi Controller";
+    description = "Controller for Ubiquiti products";
+    icon = "ubiquiti-unifi";
+    dashboard = "Network";
+    host = "kurisu";
+    inherit port;
+    scheme = "https";
+    insecure = true;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
-    let
-      hl = config.homelab;
-    in
     {
       services = {
         ${service} = {
@@ -16,19 +25,5 @@ in
         };
       };
 
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy https://localhost:8443 {
-              header_up Host {host}
-              header_up X-Forwarded-Host {host}
-              transport http {
-                tls_insecure_skip_verify
-              }
-            }
-          '';
-        };
-      };
     };
 }

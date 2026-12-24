@@ -1,8 +1,19 @@
 { ... }:
 let
   service = "immich";
+  port = 2283;
 in
 {
+  homelabServices.immich = {
+    title = "Immich";
+    description = "Self-hosted photo and video management";
+    category = "Media";
+    dashboard = "Media";
+    repo = "immich-app/immich";
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, pkgs, ... }:
     let

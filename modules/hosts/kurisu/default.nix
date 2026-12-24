@@ -9,13 +9,12 @@ in
   flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
     "adguardhome"
     "caddy"
-    "caddyVhosts"
+    "cloudflareDns"
     "glance"
     "homeassistant"
     "nfs"
     "profileServer"
     "shareUser"
-    "unbound"
     "unifi"
     "uptime-kuma"
     "vaultwarden"
@@ -45,8 +44,8 @@ in
         cpu.intel.updateMicrocode = true;
         enableAllFirmware = true;
         graphics = {
-          enable = true;
           enable32Bit = true;
+          enable = true;
           extraPackages = with pkgs; [
             intel-vaapi-driver
             libvdpau-va-gl

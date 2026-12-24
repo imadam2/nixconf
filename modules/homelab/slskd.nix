@@ -5,6 +5,16 @@ let
   ports = 5031;
 in
 {
+  homelabServices.slskd = {
+    title = "Slskd";
+    description = "Web-based Soulseek client";
+    category = "Media";
+    dashboard = "Media";
+    repo = "slskd/slskd";
+    host = "glados";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let

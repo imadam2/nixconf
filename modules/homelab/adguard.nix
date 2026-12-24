@@ -1,91 +1,69 @@
 { ... }:
 let
   service = "adguardhome";
-  serviceAlt = "adguard-home";
   port = 3000;
+  routerDns = "10.1.10.1:5335";
 in
 {
+  homelabServices.${service} = {
+    title = "AdGuard Home";
+    description = "DNS Adblocker";
+    icon = "adguard-home";
+    dashboard = "Network";
+    repo = "adguardteam/adguardhome";
+    host = "kurisu";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, lib, ... }:
     let
       hl = config.homelab;
+
+      filter = id: list: {
+        inherit id;
+        enabled = true;
+        name = list.name;
+        url = list.url;
+      };
+
+      registry =
+        number: "https://adguardteam.github.io/HostlistsRegistry/assets/filter_${toString number}.txt";
     in
     {
       networking.firewall = {
-        allowedTCPPorts = [
-          53
-        ];
-        allowedUDPPorts = [
-          53
-        ];
+        allowedTCPPorts = [ 53 ];
+        allowedUDPPorts = [ 53 ];
       };
 
       services = {
         resolved.settings.Resolve = lib.mkForce {
           DNSStubListener = false;
         };
+
         ${service} = {
           enable = true;
           openFirewall = true;
+          inherit port;
           settings = {
-            http = {
-              address = "0.0.0.0:${toString port}";
-            };
+            http.address = "0.0.0.0:${toString port}";
+
             filtering = {
               rewrites_enabled = true;
               rewrites = [
-                {
-                  domain = "glados.${config.my.domain}";
-                  answer = "10.1.10.3";
-                  enabled = true;
-                }
-                {
-                  domain = "mayuri.${config.my.domain}";
-                  answer = "10.1.10.22";
-                  enabled = true;
-                }
-                {
-                  domain = "illyasviel.${config.my.domain}";
-                  answer = "10.1.10.36";
-                  enabled = true;
-                }
                 {
                   domain = "kurisu.${config.my.domain}";
                   answer = "10.1.10.54";
                   enabled = true;
                 }
-                {
-                  domain = "pikvm.${config.my.domain}";
-                  answer = "10.1.10.150";
-                  enabled = true;
-                }
-                {
-                  domain = "misato.${config.my.domain}";
-                  answer = "10.1.10.190";
-                  enabled = true;
-                }
-                {
-                  domain = "ritsuko.${config.my.domain}";
-                  answer = "10.1.10.209";
-                  enabled = true;
-                }
-                {
-                  domain = "wled-bedroom.${config.my.domain}";
-                  answer = "10.1.20.244";
-                  enabled = true;
-                }
-                {
-                  domain = "mayuriNixOS.${config.my.domain}";
-                  answer = "10.1.20.101";
-                  enabled = true;
-                }
               ];
             };
+
             dns = {
               bind_hosts = [ "0.0.0.0" ];
               port = 53;
               upstream_mode = "parallel";
-              local_domain_name = "${hl.domain}";
+              local_domain_name = hl.domain;
               cache_size = 4194304;
               cache_enabled = true;
               cache_ttl_min = 300;
@@ -93,7 +71,9 @@ in
               cache_optimistic = true;
               enable_dnssec = false;
               ratelimit = 0;
+
               upstream_dns = [
+                "[/${hl.domain}/]${routerDns}"
                 "quic://dns.nextdns.io"
                 "tls://dns.quad9.net"
                 "https://cloudflare-dns.com/dns-query"
@@ -101,97 +81,58 @@ in
               ];
               bootstrap_dns = [
                 "9.9.9.9"
+                "149.112.112.112"
                 "1.1.1.1"
                 "1.0.0.1"
-                "2606:4700:4700::1111"
-                "2606:4700:4700::1001"
                 "8.8.8.8"
                 "8.8.4.4"
-                "2001:4860:4860::8888"
-                "2001:4860:4860::8844"
-                "9.9.9.9"
-                "149.112.112.112"
-                "2620:fe::fe"
-                "2620:fe::9"
-                "127.0.0.1:5335"
               ];
-              private_reverse_dns_upstream = [
-                "127.0.0.1:5335"
-              ];
+              private_reverse_dns_upstream = [ routerDns ];
             };
 
-            filters = [
+            filters = lib.imap1 filter [
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt";
                 name = "AdGuard DNS filter";
-                id = 1;
+                url = "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt";
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt";
                 name = "AdAway Default Blocklist";
-                id = 2;
+                url = registry 2;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_64.txt";
                 name = "1Hosts (Pro)";
-                id = 3;
+                url = registry 64;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt";
                 name = "AdGuard DNS Popup Hosts filter";
-                id = 4;
+                url = registry 59;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt";
                 name = "AWAvenue ads rule";
-                id = 5;
+                url = registry 53;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt";
                 name = "Dan Pollock's List";
-                id = 6;
+                url = registry 4;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_51.txt";
                 name = "HaGeZi's Pro++ Blocklist";
-                id = 7;
+                url = registry 51;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_33.txt";
                 name = "Steven Black's list";
-                id = 8;
+                url = registry 33;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt";
                 name = "OISD Blocklist Big";
-                id = 9;
+                url = registry 27;
               }
               {
-                enabled = true;
-                url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_3.txt";
                 name = "Peter Lowe's Blocklist";
-                id = 10;
+                url = registry 3;
               }
             ];
           };
-        };
-      };
-
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy "localhost:${toString port}"
-          '';
         };
       };
     };

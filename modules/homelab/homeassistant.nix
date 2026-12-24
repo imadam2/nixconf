@@ -5,6 +5,16 @@ let
   port = 8123;
 in
 {
+  homelabServices.homeassistant = {
+    title = "Home Assistant";
+    description = "Home automation";
+    icon = "home-assistant";
+    dashboard = "Cloud";
+    repo = "home-assistant/core";
+    host = "kurisu";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let
@@ -33,13 +43,5 @@ in
         };
       };
 
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy "localhost:${toString port}"
-          '';
-        };
-      };
     };
 }

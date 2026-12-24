@@ -4,6 +4,15 @@ let
   port = 8000;
 in
 {
+  homelabServices.vaultwarden = {
+    title = "Vaultwarden";
+    description = "Password manager";
+    dashboard = "Cloud";
+    repo = "dani-garcia/vaultwarden";
+    host = "kurisu";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
     { config, ... }:
     let
@@ -29,13 +38,5 @@ in
         };
       };
 
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy "localhost:${toString port}"
-          '';
-        };
-      };
     };
 }

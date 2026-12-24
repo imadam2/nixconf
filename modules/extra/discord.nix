@@ -6,30 +6,36 @@
       programs.vesktop = {
         enable = true;
         settings = {
+          appBadge = true;
           arRPC = true;
-          discordBranch = "canary";
-          hardwareAcceleration = true;
-          hardwareVideoAcceleration = false;
-          hardwareVideoEncoding = false;
-          nativeTitleBar = false;
-          staticTitle = false;
-          enableMenu = false;
-          enableShadow = true;
-          enableRoundedCorners = true;
-          enableSplashScreen = true;
-          splashTheming = true;
-          tray = true;
-          minimizeToTray = true;
+          autoStartMinimized = false;
           clickTrayToShowHide = false;
           disableMinSize = false;
           disableSmoothScroll = false;
+          discordBranch = "canary";
+          enableMenu = false;
+          enableRoundedCorners = true;
+          enableShadow = true;
+          enableSplashScreen = true;
           enableTaskbarFlashing = false;
+          hardwareAcceleration = true;
+          hardwareVideoAcceleration = false;
+          hardwareVideoEncoding = false;
+          minimizeToTray = true;
+          nativeTitleBar = false;
           openLinksWithElectron = false;
-          autoStartMinimized = false;
           splashPixelated = false;
-          webRTCIPHandlingPolicy = "default";
-          appBadge = true;
+          splashTheming = true;
+          staticTitle = false;
           transparencyOption = "none";
+          tray = true;
+          webRTCIPHandlingPolicy = "default";
+          splashColor = "rgb(243, 243, 244)";
+          splashBackground = "rgb(30, 30, 46)";
+          spellCheckLanguages = [
+            "en-GB"
+            "en"
+          ];
         };
       };
     };

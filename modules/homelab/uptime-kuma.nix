@@ -4,11 +4,17 @@ let
   port = 3001;
 in
 {
+  homelabServices.uptime-kuma = {
+    title = "Uptime Kuma";
+    description = "Tells me if things are broken";
+    dashboard = "Network";
+    repo = "louislam/uptime-kuma";
+    host = "kurisu";
+    inherit port;
+  };
+
   flake.nixosModules.${service} =
-    { config, ... }:
-    let
-      hl = config.homelab;
-    in
+    { ... }:
     {
       networking.firewall = {
         allowedUDPPorts = [
@@ -22,15 +28,6 @@ in
       services = {
         ${service} = {
           enable = true;
-        };
-      };
-
-      services.caddy.virtualHosts = {
-        "${service}.${hl.domain}" = {
-          useACMEHost = "${hl.domain}";
-          extraConfig = ''
-            reverse_proxy http://localhost:${toString port}
-          '';
         };
       };
     };

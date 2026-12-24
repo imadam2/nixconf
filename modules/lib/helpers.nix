@@ -41,6 +41,9 @@
             { networking.hostName = name; }
             (self.lib.withFeatures features)
           ];
+      }
+      // {
+        inherit features;
       };
 
     mkNfsMount = path: server: {

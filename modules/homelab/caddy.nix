@@ -1,30 +1,75 @@
-{ ... }:
+{ config, ... }:
 let
   service = "caddy";
+  services' = config.homelabServices;
 in
 {
+  homelabServices.caddy = {
+    title = "Caddy";
+    description = "Reverse Proxy";
+  };
+  homelabServices.opnsense = {
+    title = "OPNSense";
+    dashboard = "Network";
+    host = "10.1.10.1";
+    port = 443;
+    scheme = "https";
+  };
+  homelabServices.proxmox = {
+    title = "Proxmox";
+    dashboard = "Network";
+    host = "10.1.10.2";
+    port = 8006;
+    scheme = "https";
+    insecure = true;
+  };
+  homelabServices.pikvm = {
+    title = "PiKVM";
+    dashboard = "Network";
+    host = "10.1.10.150";
+    port = 443;
+    scheme = "https";
+    insecure = true;
+  };
+  homelabServices.adguard-akeno = {
+    title = "AdGuard Home (akeno)";
+    icon = "adguard-home";
+    dashboard = "Network";
+    host = "akeno";
+    port = 3000;
+  };
+
   flake.nixosModules.${service} =
-    { config, ... }:
+    { config, lib, ... }:
     let
       hl = config.homelab;
+
+      address =
+        host:
+        {
+          kurisu = "localhost";
+          glados = hl.gladosIP;
+          akeno = hl.akenoTS;
+        }
+        .${host} or host;
+
+      mkVhost =
+        name: s:
+        lib.nameValuePair "${name}.${hl.domain}" {
+          useACMEHost = hl.domain;
+          extraConfig =
+            "reverse_proxy ${s.scheme}://${address s.host}:${toString s.port}"
+            + lib.optionalString s.insecure ''
+               {
+                transport http {
+                  tls_insecure_skip_verify
+                }
+              }
+            '';
+        };
     in
     {
-      networking.firewall = {
-        allowedTCPPorts = [
-          80
-          443
-        ];
-
-        allowedUDPPorts = [
-          80
-          443
-        ];
-      };
-
       sops.secrets = {
-        tjd-lol_api = {
-          sopsFile = ../../secrets/homelab.yaml;
-        };
         elpsy-moe_api = {
           sopsFile = ../../secrets/homelab.yaml;
         };
@@ -38,7 +83,7 @@ in
           enable = true;
           user = "${hl.acme.user}";
           group = "${hl.acme.group}";
-          virtualHosts = hl.caddy.virtualHosts;
+          virtualHosts = lib.mapAttrs' mkVhost (lib.filterAttrs (_: s: s.host != null) services');
         };
       };
 
