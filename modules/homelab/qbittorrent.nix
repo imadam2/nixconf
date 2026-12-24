@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 let
   service = "qbittorrent";
   port = 8080;
@@ -32,7 +32,7 @@ in
 
       sops.secrets = {
         qbittorrent_password = {
-          sopsFile = ../../secrets/homelab.yaml;
+          sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 

@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, self, ... }:
 let
   service = "caddy";
   services' = config.homelabServices;
@@ -71,10 +71,10 @@ in
     {
       sops.secrets = {
         elpsy-moe_api = {
-          sopsFile = ../../secrets/homelab.yaml;
+          sopsFile = "${self}/secrets/homelab.yaml";
         };
         cloudflare_email = {
-          sopsFile = ../../secrets/homelab.yaml;
+          sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 

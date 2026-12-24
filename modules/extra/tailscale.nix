@@ -1,11 +1,11 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.tailscale =
     { config, ... }:
     {
       sops.secrets = {
         tailscale_key = {
-          sopsFile = ../../secrets/homelab.yaml;
+          sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 

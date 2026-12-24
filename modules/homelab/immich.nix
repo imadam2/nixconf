@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 let
   service = "immich";
   port = 2283;
@@ -36,7 +36,7 @@ in
 
       sops.secrets = {
         immich_api = {
-          sopsFile = ../../secrets/homelab.yaml;
+          sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 
