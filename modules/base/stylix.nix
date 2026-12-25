@@ -12,7 +12,6 @@
         base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
         polarity = "dark";
         opacity.terminal = 1.0;
-        override.base0D = "cba6f7";
         image = "${self}/assets/wall.png";
         fonts = {
           sizes.terminal = 11;
