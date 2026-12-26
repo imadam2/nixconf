@@ -12,6 +12,7 @@ keys:
   - &vm_host age1tp8c2t4830my0xckdvxjn26887h79plgsf7pdarc7zay8w7nfegqrqngcx
   - &mayuriNixOS_host age16uf8yfeyvu6j78t667zd7cs8lwc8m4r3gs9je3d6afh80x65w5hs2fngv3
   - &yui_host age1aagac9zlfsr99p2u7l6cd4dmgmcgl8fquvl9wcqwunx2ys2h0cwsfjk7hf
+  - &nagisa_host age14m6hcpzt2gcwp70elghzm75gp9wqp7etfds5rs3tuyx2gu3xl5nsuh8kh4
 
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|enc)$
@@ -30,3 +31,4 @@ creation_rules:
             - *vm_host
             - *mayuriNixOS_host
             - *yui_host
+            - *nagisa_host
