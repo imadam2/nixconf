@@ -39,6 +39,7 @@ in
       services = {
         ${service} = {
           enable = true;
+          openFirewall = true;
           user = "${hl.user}";
           group = "${hl.group}";
           profileDir = "${hl.appdataDir}/${service}";

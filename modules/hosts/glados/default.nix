@@ -9,6 +9,7 @@ in
 {
   flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
     "flaresolverr"
+    "forgejo"
     "immich"
     "jellyfin"
     "profileServer"

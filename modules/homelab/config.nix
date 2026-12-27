@@ -22,11 +22,11 @@
         };
         appdataDir = lib.mkOption {
           type = lib.types.str;
-          default = "${config.homelab.rootDir}/appdata";
+          default = "${config.homelab.mounts.cache}/appdata";
         };
         mediaDir = lib.mkOption {
           type = lib.types.str;
-          default = "${config.homelab.rootDir}/media";
+          default = "${config.homelab.mounts.slow}/media";
         };
         storageDir = lib.mkOption {
           type = lib.types.str;
@@ -54,7 +54,7 @@
         };
         mounts = {
           slow = lib.mkOption {
-            default = "/mnt/mergerfs_slow";
+            default = "/mnt/slow";
             type = lib.types.path;
           };
           cache = lib.mkOption {

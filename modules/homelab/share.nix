@@ -1,34 +1,46 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.share =
     { config, ... }:
     let
       hl = config.homelab;
+
+      share = path: {
+        inherit path;
+        browseable = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+      };
     in
     {
       networking.firewall = {
-        allowedUDPPorts = [
-          2049
-        ];
-        allowedTCPPorts = [
-          2049
-        ];
+        allowedUDPPorts = [ 2049 ];
+        allowedTCPPorts = [ 2049 ];
       };
 
       fileSystems."/export/share" = {
-        device = "/mnt/user";
+        device = "${hl.mounts.merged}";
         fsType = "none";
         options = [ "bind" ];
       };
 
+      sops.secrets.samba_username_map = {
+        sopsFile = "${self}/secrets/homelab.yaml";
+        restartUnits = [ "samba-smbd.service" ];
+      };
+
+      users.users.smbuser = {
+        isNormalUser = true;
+        description = "Samba user";
+        extraGroups = [ hl.group ];
+      };
+
       services = {
-        nfs = {
-          server = {
-            enable = true;
-            exports = ''
-              /export/share 10.1.0.0/16(rw,sync,nohide,insecure,fsid=0,no_subtree_check)
-            '';
-          };
+        nfs.server = {
+          enable = true;
+          exports = ''
+            /export/share 10.1.0.0/16(rw,sync,nohide,insecure,fsid=0,no_subtree_check)
+          '';
         };
 
         samba = {
@@ -39,27 +51,16 @@
               workgroup = "WORKGROUP";
               security = "user";
               interfaces = "lo enp4s0";
-              "browseable" = "yes";
+              "bind interfaces only" = "yes";
+              browseable = "yes";
               "client min protocol" = "core";
               "server min protocol" = "SMB2";
               "passwd program" = "/run/wrappers/bin/passwd %u";
-              "ntlm auth" = "yes";
-              "bind interfaces only" = "yes";
+              "username map" = config.sops.secrets.samba_username_map.path;
             };
-            media = {
-              path = "${hl.mediaDir}";
-              writeable = "true";
-              browseable = "yes";
-              "read only" = "yes";
-              "guest ok" = "no";
-            };
-            storage = {
-              path = "${hl.storageDir}";
-              writeable = "true";
-              browseable = "yes";
-              "read only" = "no";
-              "guest ok" = "no";
-            };
+            media = share hl.mediaDir;
+            storage = share hl.storageDir;
+            backup = share "${hl.storageDir}/Backup";
           };
         };
 
