@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 let
   service = "forgejo";
   port = 3030;
@@ -32,29 +32,42 @@ in
         "d ${hl.appdataDir}/${service}/dump 0750 forgejo forgejo -"
       ];
 
-      services.forgejo = {
-        enable = true;
-        database.type = "sqlite3";
-        repositoryRoot = "${hl.appdataDir}/${service}/repositories";
-        lfs = {
+      sops.secrets.forgejo_tunnel.sopsFile = "${self}/secrets/homelab.yaml";
+
+      services = {
+        cloudflared = {
           enable = true;
-          contentDir = "${hl.appdataDir}/${service}/lfs";
+          tunnels."ca53eb10-c870-4f39-9d2f-b761959dbdc9" = {
+            credentialsFile = config.sops.secrets.forgejo_tunnel.path;
+            ingress."git.imadam.xyz" = "http://localhost:3030";
+            default = "http_status:404";
+          };
         };
-        dump = {
+        forgejo = {
           enable = true;
-          interval = "daily";
-          backupDir = "${hl.appdataDir}/${service}/dump";
-        };
-        settings = {
-          service.DISABLE_REGISTRATION = true;
-          session.COOKIE_SECURE = true;
-          server = {
-            DOMAIN = domain;
-            ROOT_URL = "https://${domain}/";
-            SSH_DOMAIN = "glados.${hl.domain}";
-            HTTP_ADDR = "0.0.0.0";
-            HTTP_PORT = port;
-            SSH_PORT = head config.services.openssh.ports;
+          database.type = "sqlite3";
+          repositoryRoot = "${hl.appdataDir}/${service}/repositories";
+          lfs = {
+            enable = true;
+            contentDir = "${hl.appdataDir}/${service}/lfs";
+          };
+          dump = {
+            enable = true;
+            interval = "daily";
+            backupDir = "${hl.appdataDir}/${service}/dump";
+          };
+          settings = {
+            service.DISABLE_REGISTRATION = true;
+            session.COOKIE_SECURE = true;
+            openid.ENABLE_OPENID_SIGNIN = false;
+            server = {
+              DOMAIN = "git.imadam.xyz";
+              ROOT_URL = "https://git.imadam.xyz/";
+              SSH_DOMAIN = "glados.${hl.domain}";
+              HTTP_ADDR = "0.0.0.0";
+              HTTP_PORT = port;
+              SSH_PORT = head config.services.openssh.ports;
+            };
           };
         };
       };

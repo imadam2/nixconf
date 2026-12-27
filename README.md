@@ -27,7 +27,7 @@
 | WM           | Mango            |
 | Bar          | Noctalia v5      |
 | Terminal     | Kitty            |
-| Browser      | Zen              |
+| Browser      | Firefox          |
 | Editor       | Neovim           |
 | Shell        | Fish             |
 | File manager | Yazi             |
