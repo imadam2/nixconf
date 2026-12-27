@@ -237,13 +237,7 @@ in
                     {
                       type = "monitor";
                       title = "Cloud";
-                      sites = sites "Cloud" ++ [
-                        {
-                          title = "Zigbee2MQTT";
-                          url = "https://zigbee2mqtt.${hl.domain}";
-                          icon = "sh:zigbee";
-                        }
-                      ];
+                      sites = sites "Cloud";
                     }
                     {
                       type = "monitor";

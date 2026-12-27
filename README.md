@@ -12,6 +12,7 @@
 | kagura  | ThinkPad T480     |
 | kurisu  | ThinkCentre M93p  |
 | mayuri  | B450-F Gaming II  |
+| nagisa  | Z270 Gaming K3    |
 | ritsuko | B450 Gaming K4    |
 | shinobu | ThinkPad X230     |
 | vm      | QEMU/KVM VM       |
