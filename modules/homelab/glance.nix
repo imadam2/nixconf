@@ -1,7 +1,7 @@
 {
+  config,
   self,
   lib,
-  config,
   ...
 }:
 let
@@ -22,7 +22,7 @@ in
   };
 
   flake.nixosModules.${service} =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       hl = config.homelab;
 
@@ -30,7 +30,7 @@ in
         group:
         lib.mapAttrsToList (name: s: {
           title = s.title;
-          url = "https://${name}.${hl.domain}";
+          url = if s.url != null then s.url else "https://${name}.${hl.domain}";
           icon = "sh:${s.icon}";
         }) (lib.filterAttrs (_: s: s.dashboard == group) shown);
 
@@ -41,7 +41,10 @@ in
     {
       stylix.targets.glance.enable = false;
 
+      sops.secrets.glance_env.sopsFile = "${self}/secrets/homelab.yaml";
+
       services."${service}" = {
+        environmentFile = config.sops.secrets.glance_env.path;
         enable = true;
         openFirewall = true;
         settings = {
@@ -251,6 +254,7 @@ in
                   widgets = [
                     {
                       type = "releases";
+                      token = "\${GITHUB_TOKEN}";
                       show-source-icon = true;
                       repositories = releases;
                     }

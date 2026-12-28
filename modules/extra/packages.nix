@@ -10,6 +10,7 @@
 
       home.packages = with pkgs; [
         evtest
+        gajim
         grim
         mumble
         nixos-anywhere

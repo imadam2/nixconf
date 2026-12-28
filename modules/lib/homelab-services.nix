@@ -33,6 +33,7 @@ in
             };
             dashboard = optional types.str;
             repo = optional types.str;
+            url = optional types.str;
 
             host = optional types.str;
             port = optional types.port;

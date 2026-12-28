@@ -8,12 +8,14 @@ in
     title = "Caddy";
     description = "Reverse Proxy";
   };
-  homelabServices.opnsense = {
+  homelabServices.router = {
     title = "OPNSense";
+    icon = "opnsense";
     dashboard = "Network";
     host = "10.1.10.1";
     port = 443;
     scheme = "https";
+    insecure = true;
   };
   homelabServices.proxmox = {
     title = "Proxmox";
@@ -23,22 +25,14 @@ in
     scheme = "https";
     insecure = true;
   };
-  homelabServices.pikvm = {
-    title = "PiKVM";
-    dashboard = "Network";
-    host = "10.1.10.150";
-    port = 443;
-    scheme = "https";
-    insecure = true;
-  };
-  homelabServices.adguard-akeno = {
-    title = "AdGuard Home (akeno)";
-    icon = "adguard-home";
-    dashboard = "Network";
-    host = "akeno";
-    port = 3000;
-  };
-
+  #  homelabServices.adguard-akeno = {
+  #    title = "AdGuard Home (akeno)";
+  #    icon = "adguard-home";
+  #    dashboard = "Network";
+  #    host = "akeno";
+  #    port = 3000;
+  #  };
+  #
   flake.nixosModules.${service} =
     { config, lib, ... }:
     let
