@@ -27,7 +27,7 @@
             colorScheme = "stylix";
           };
           shell = {
-            avatar_path = "${self}assets/pfp.png";
+            avatar_path = "${self}/assets/pfp.png";
             corner_radius_scale = 0;
             font_family = lib.mkForce "IosevkaTerm NFM SemiBold";
             screen_time_enabled = true;
@@ -118,9 +118,10 @@
               "HDMI-A-1"
             ];
             bar = {
-              border = "primary";
+              border = "on_primary";
               border_width = 20.0;
               capsule = true;
+              capsule_fill = "on_primary";
               capsule_radius = 0;
               capsule_thickness = 1;
               concave_edge_corners = false;

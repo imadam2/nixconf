@@ -82,6 +82,11 @@
           };
           keymap.mgr.prepend_keymap = [
             {
+              on = "W";
+              run = "shell -- noctalia msg wallpaper-set %h";
+              desc = "Set hovered image as wallpaper";
+            }
+            {
               run = "plugin gvfs -- select-then-mount";
               on = [
                 "M"
@@ -295,22 +300,20 @@
               {
                 "/media/NAS/" = [
                   "n"
-                  "n"
                 ];
                 "/media/NAS/storage/Pictures/Screenshots/" = [
-                  "n"
                   "s"
                 ];
+                "/media/NAS/storage/Pictures/Wallpapers/" = [
+                  "w"
+                ];
                 "/media/NAS/storage/Videos/" = [
-                  "n"
                   "v"
                 ];
                 "~/.local/share/Steam/steamapps/common" = [
-                  "s"
                   "a"
                 ];
                 "~/nixconf" = [
-                  "n"
                   "c"
                 ];
                 "~/Downloads/" = [ "d" ];

@@ -38,6 +38,39 @@ vm host:
   nixos-rebuild build-vm --flake ~/nixconf#{{host}}
   QEMU_OPTS="-m 8192M -smp 8" ./result/bin/run-*-vm
 
+walls := "/media/NAS/storage/Pictures/Wallpapers"
+
+wall host file:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="{{file}}"
+    ext="${file##*.}"
+    tmp=$(mktemp -d)
+    copy="$tmp/wallpaper-{{host}}.$ext"
+    cp "{{walls}}/$file" "$copy"
+    path=$(nix-store --add-fixed sha256 "$copy")
+    hash=$(nix hash file "$copy")
+    mkdir -p ~/.local/state/wallpapers
+    nix-store --add-root ~/.local/state/wallpapers/{{host}} -r "$path" >/dev/null
+
+    [ -e wallpapers.json ] || echo '{}' > wallpapers.json
+    jq --arg h "{{host}}" --arg s "$hash" --arg e "$ext" \
+      '.[$h] = {hash: $s, ext: $e}' wallpapers.json > "$tmp/repo.json"
+    cp "$tmp/repo.json" wallpapers.json
+
+    list="{{walls}}/nixconf.json"
+    [ -e "$list" ] || echo '{}' > "$list"
+    jq --arg h "{{host}}" --arg f "$file" '.[$h] = $f' "$list" > "$tmp/list.json"
+    cp "$tmp/list.json" "$list"
+
+    git add wallpapers.json
+    rm -rf "$tmp"
+
+walls-restore:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    jq -r 'to_entries[] | "\(.key)\t\(.value)"' "{{walls}}/nixconf.json" |
+      while IFS=$'\t' read -r host file; do just wall "$host" "$file"; done
 
 user := "ye"
 url := "https://github.com/imadam2/nixconf.git"
@@ -90,13 +123,15 @@ deploy host ip persist="":
   sops updatekeys -y secrets/secrets.yaml
   sops updatekeys -y secrets/homelab.yaml
 
-  git commit -m "sops: add {{host}}" -- .sops.yaml secrets/ || true
+  #git commit -m "sops: add {{host}}" -- .sops.yaml secrets/ || true
 
   git clone "$repo" "$homedir/nixconf"
   git -C "$homedir/nixconf" remote set-url origin "{{url}}"
   git -C "$homedir/nixconf" remote set-url --push origin "{{pushurl}}"
 
   nixos-anywhere --flake "$repo#{{host}}" \
+    --no-kexec \
+    --disko-mode mount \
     --target-host root@{{ip}} \
     --extra-files "$root" \
     --chown "$chowndir" 1000:100
