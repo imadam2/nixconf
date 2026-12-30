@@ -342,61 +342,56 @@
         fastfetch = {
           enable = true;
           settings = {
-            "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
             logo = {
-              source = "nixos_small";
-              padding = {
-                right = 5;
-              };
+              type = "small";
             };
             display = {
               separator = "  ";
-              color.keys = "blue";
-              key.type = "icon";
-              size = {
-                ndigits = 0;
-              };
             };
             modules = [
-              "title"
-              "separator"
-              "os"
-              "host"
-              "kernel"
-              "packages"
               {
-                type = "terminalfont";
+                type = "os";
+                key = "os    ";
+                keyColor = "red";
               }
               {
-                type = "media";
-                key = "Song";
+                type = "host";
+                format = "{vendor} {family}";
+                key = "host  ";
+                keyColor = "green";
               }
-              "break"
+              {
+                type = "kernel";
+                key = "kernel";
+                keyColor = "yellow";
+              }
+              {
+                type = "uptime";
+                format = "{?days}{days}d {?}{hours}h {minutes}m";
+                key = "uptime";
+                keyColor = "blue";
+              }
+              {
+                type = "packages";
+                key = "pkgs  ";
+                keyColor = "magenta";
+              }
               {
                 type = "cpu";
-                showPeCoresAsECores = true;
+                key = "cpu   ";
+                keyColor = "cyan";
               }
               {
                 type = "gpu";
-                detectionMethod = "pci";
-              }
-              "memory"
-              {
-                type = "disk";
+                key = "gpu   ";
+                format = "{name}";
+                keyColor = "white";
               }
               {
-                type = "display";
-                compactType = "original-with-refresh-rate";
+                type = "memory";
+                key = "memory";
+                keyColor = "light_red";
               }
-              {
-                type = "localip";
-                showIpv4 = true;
-                showIpv6 = false;
-                showLoop = false;
-              }
-              "uptime"
-              "break"
-              "colors"
             ];
           };
         };
@@ -412,28 +407,28 @@
             end
           '';
           functions = {
-            fish_prompt = {
-              body = ''
-                set -l last_status  $status
-                set -l mocha_blue   \e\[38\;2\;137\;180\;250m
-                set -l mocha_green  \e\[38\;2\;166\;227\;161m
-                set -l mocha_red    \e\[38\;2\;243\;139\;168m
-                set -l reset        \e\[0m
+            #fish_prompt = {
+            #  body = ''
+            #    set -l last_status  $status
+            #    set -l mocha_blue   \e\[38\;2\;137\;180\;250m
+            #    set -l mocha_green  \e\[38\;2\;166\;227\;161m
+            #    set -l mocha_red    \e\[38\;2\;243\;139\;168m
+            #    set -l reset        \e\[0m
 
-                set -l cwd (prompt_pwd --full-length-dirs 1 --dir-length 1)
+            #    set -l cwd (prompt_pwd --full-length-dirs 1 --dir-length 1)
 
-                set -l status_color $mocha_green
-                if test $status -ne 0
-                  set status_color $mocha_red
-                end
+            #    set -l status_color $mocha_green
+            #    if test $status -ne 0
+            #      set status_color $mocha_red
+            #    end
 
-                if set -q SSH_CONNECTION
-                  echo -s $mocha_blue (hostname) " " $reset $cwd " " $status_color ">" $reset " "
-                else
-                  echo -s $mocha_blue $cwd " " $status_color ">" $reset " "
-                end
-              '';
-            };
+            #    if set -q SSH_CONNECTION
+            #      echo -s $mocha_blue (hostname) " " $reset $cwd " " $status_color ">" $reset " "
+            #    else
+            #      echo -s $mocha_blue $cwd " " $status_color ">" $reset " "
+            #    end
+            #  '';
+            #};
           };
           shellAbbrs = {
             "vim" = "nvim";

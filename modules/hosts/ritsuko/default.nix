@@ -7,30 +7,30 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "discord"
-    "obs"
-    "osu"
-    "profileDesktop"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.desktop
+    ++ [
+      "discord"
+      "obs"
+      "preservation"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
-    { config, lib, ... }:
+    { config, ... }:
     {
       imports = [
         inputs.sc0710.nixosModules.default
       ];
+
       topology.self = {
         name = "${hostname}";
         hardware.info = "Ryzen 2600 Capture PC";
       };
 
-      networking.hostName = "${hostname}";
-
       powerManagement.cpuFreqGovernor = "performance";
 
       services = {
-        hypridle.enable = lib.mkForce false;
         xserver.videoDrivers = [ "nvidia" ];
       };
 

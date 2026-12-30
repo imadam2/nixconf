@@ -3,10 +3,12 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "profileDesktop"
-    "wifi"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.desktop
+    ++ [
+      "wifi"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { lib, ... }:
@@ -16,7 +18,6 @@ in
       ];
 
       networking = {
-        hostName = "${hostname}";
         hostId = "d87b1698";
       };
 
@@ -28,6 +29,15 @@ in
           enable = lib.mkForce true;
           device = lib.mkForce "/dev/sda";
           useOSProber = lib.mkForce true;
+          extraEntries = ''
+            menuentry "Windows XP" {
+              insmod part_msdos
+              insmod ntldr
+              set root=(hd0,msdos1)
+              ntldr /xpldr
+              boot
+            }
+          '';
         };
       };
     };

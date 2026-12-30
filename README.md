@@ -14,6 +14,7 @@
 | mayuri  | B450-F Gaming II  |
 | nagisa  | Z270 Gaming K3    |
 | ritsuko | B450 Gaming K4    |
+| tsukihi | ThinkPad X61      |
 | shinobu | ThinkPad X230     |
 | vm      | QEMU/KVM VM       |
 | yui     | Dell R730         |

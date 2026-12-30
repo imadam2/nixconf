@@ -46,26 +46,24 @@
         inherit features;
       };
 
-    mkNfsMount = path: server: {
-      fileSystems.${path} = {
-        device = "${server}:/";
-        fsType = "nfs4";
-        options = [
-          "nfsvers=4.2"
-          "noatime"
-          "rsize=65536"
-          "wsize=65536"
-          "noauto"
-          "_netdev"
-          "x-systemd.automount"
-          "x-systemd.idle-timeout=300"
-        ];
-      };
-    };
+    resolution = monitors: {
+      home-manager.sharedModules = [
+        {
+          wayland.windowManager.mango.settings = {
+            monitor_rule = lib.mapAttrsToList (
+              name: m:
+              "name:${name},width:${toString m.width},height:${toString m.height}"
+              + ",refresh:${toString (m.refresh or 60)}"
+              + lib.optionalString (m ? x || m ? y) ",x:${toString (m.x or 0)},y:${toString (m.y or 0)}"
+              + lib.optionalString (m ? rotate) ",rr:${toString m.rotate}"
+            ) monitors;
 
-    bothPorts = ports: {
-      allowedTCPPorts = ports;
-      allowedUDPPorts = ports;
+            tag_rule = lib.mapAttrsToList (name: m: "id:*,monitor_name:${name},layout_name:${m.layout}") (
+              lib.filterAttrs (_: m: m ? layout) monitors
+            );
+          };
+        }
+      ];
     };
   };
 }

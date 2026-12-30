@@ -14,8 +14,8 @@
       };
 
       stylix.cursor = {
-        package = pkgs.catppuccin-cursors.mochaMauve;
-        name = "catppuccin-mocha-mauve-cursors";
+        package = pkgs.catppuccin-cursors.mochaLavender;
+        name = "catppuccin-mocha-lavender-cursors";
         size = 24;
       };
 
@@ -29,13 +29,15 @@
           noto-fonts-cjk-sans
           noto-fonts-color-emoji
           nerd-fonts.iosevka-term
+          nerd-fonts.caskaydia-mono
           dejavu_fonts
           liberation_ttf
+          nerd-fonts.iosevka
         ];
         fontconfig = {
           enable = true;
           defaultFonts = {
-            monospace = [ "IosevkaTerm Nerd Font SemiBold" ];
+            monospace = [ "Caskaydia Mono Nerd Font Mono" ];
             sansSerif = [ "Noto Sans" ];
             serif = [ "Noto Serif" ];
           };

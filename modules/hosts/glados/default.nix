@@ -7,22 +7,24 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "flaresolverr"
-    "forgejo"
-    "immich"
-    "jellyfin"
-    "profileServer"
-    "prowlarr"
-    "qbittorrent"
-    "radarr"
-    "seerr"
-    "share"
-    "shareUser"
-    "slskd"
-    "sonarr"
-    "syncthing"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.server
+    ++ [
+      "flaresolverr"
+      "forgejo"
+      "immich"
+      "jellyfin"
+      "prowlarr"
+      "qbittorrent"
+      "radarr"
+      "seerr"
+      "share"
+      "shareUser"
+      "slskd"
+      "sonarr"
+      "syncthing"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     {
@@ -37,7 +39,6 @@ in
       };
 
       networking = {
-        hostName = "${hostname}";
         firewall = {
           allowedTCPPorts = [
             27973

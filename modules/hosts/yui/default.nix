@@ -6,18 +6,19 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "nfs"
-    "preservation"
-    "profileServer"
-    "virtualization"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.server
+    ++ [
+      "nfs"
+      "preservation"
+      "virtualization"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { lib, ... }:
     {
       networking = {
-        hostName = "${hostname}";
         hostId = "64b5b346";
       };
 

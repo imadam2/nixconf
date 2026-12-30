@@ -15,6 +15,7 @@
         nixos-anywhere
         orca-slicer
         pavucontrol
+        profanity
         qbittorrent
         satty
         signal-desktop

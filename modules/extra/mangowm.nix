@@ -75,7 +75,7 @@
           gap_outer_horizontal = 0;
           gap_outer_vertical = 0;
           no_border_when_single = 1;
-          focus_color = "0x89b4faff";
+          focus_color = "0xb4befeff";
           border_color = "0x1e1e2eff";
           xkb_rules_layout = "gb";
           xkb_rules_options = "ctrl:nocaps";
@@ -203,12 +203,14 @@
             "SUPER,D,spawn,noctalia msg panel-toggle launcher"
             "SUPER,V,spawn,noctalia msg panel-toggle clipboard"
             "SUPER,B,spawn,foot -e btop"
+            "SUPER,N,spawn,lights light.sonoff_zbdongle_e_light"
             "SUPER+SHIFT,M,spawn,spotify"
             "SUPER,Return,spawn,foot"
 
             "NONE,Print,spawn,screenshot area"
             "SUPER,Print,spawn,screenshot window"
             "SHIFT,Print,spawn,screenshot display"
+            "NONE,Scroll_lock,spawn,screenshot display"
             "CTRL,Print,spawn,screenshot area-s"
             "CTRL+SUPER,Print,spawn,screenshot window-s"
             "CTRL+SHIFT,Print,spawn,screenshot display-s"

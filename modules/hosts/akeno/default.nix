@@ -6,19 +6,21 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "adguardhome"
-    "preservation"
-    "profileServer"
-    "tailscale"
-    "unbound"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.server
+    ++ [
+      "adguardhome"
+      "preservation"
+      "tailscale"
+      "unbound"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:
     {
       networking = {
-        hostName = "${hostname}";
+         = "${hostname}";
         hostId = "8bf451d1";
       };
 

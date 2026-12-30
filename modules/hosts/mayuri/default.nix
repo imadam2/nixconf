@@ -6,16 +6,19 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "discord"
-    "gaming"
-    "obs"
-    "osu"
-    "nfsYui"
-    "profileDesktop"
-    "tailscale"
-    "virtualization"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.desktop
+    ++ [
+      "discord"
+      "gaming"
+      "obs"
+      "osu"
+      "nfsYui"
+      "lights"
+      "tailscale"
+      "virtualization"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:
@@ -36,7 +39,6 @@ in
       powerManagement.cpuFreqGovernor = "performance";
 
       networking = {
-        hostName = "${hostname}";
         firewall = {
           allowedUDPPorts = [
             3003

@@ -1,9 +1,9 @@
 { ... }:
 let
-  hostName = baseNameOf ./.;
+   = baseNameOf ./.;
 in
 {
-  flake.nixosModules."${hostName}Hardware" =
+  flake.nixosModules."${}Hardware" =
     {
       config,
       lib,

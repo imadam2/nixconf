@@ -90,7 +90,7 @@
             	--ctp-subtext0:   #a6adc8;
             	--ctp-text:       #cdd6f4;
             	--ctp-mauve:      #cba6f7;
-              --ctp-blue:       #89b4fa;
+              --ctp-blue:       #b4befe;
             	--ctp-pink:       #f5c2e7;
             	--tab-active-bg-color: var(--ctp-blue);
             	--tab-inactive-bg-color: var(--ctp-surface0);

@@ -6,19 +6,22 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "adguardhome"
-    "caddy"
-    "cloudflareDns"
-    "glance"
-    "homeassistant"
-    "nfs"
-    "profileServer"
-    "shareUser"
-    "unifi"
-    "uptime-kuma"
-    "vaultwarden"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.server
+    ++ [
+      "adguardhome"
+      "caddy"
+      "cloudflareDns"
+      "glance"
+      "homeassistant"
+      "nfs"
+      "shareUser"
+      "unifi"
+      "uptime-kuma"
+      "vaultwarden"
+      "website"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { pkgs, ... }:
@@ -27,8 +30,6 @@ in
         name = "${hostname}";
         hardware.info = "Mini secondary network and essential server";
       };
-
-      networking.hostName = "${hostname}";
 
       boot.kernelParams = [
         "i915.enable_rc6=1"

@@ -46,7 +46,7 @@ in
           group = hl.group;
           host = "0.0.0.0";
           openFirewall = true;
-          mediaLocation = "${hl.mediaDir}/${service}/photos";
+          mediaLocation = "${hl.mounts.cache}/media/${service}/photos";
           accelerationDevices = [
             "/dev/dri/renderD128"
           ];

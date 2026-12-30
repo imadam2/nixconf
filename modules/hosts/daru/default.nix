@@ -3,10 +3,12 @@ let
   hostname = baseNameOf ./.;
 in
 {
-  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname [
-    "preservation"
-    "profileDesktop"
-  ];
+  flake.nixosConfigurations.${hostname} = self.lib.mkHost hostname (
+    self.lib.profiles.desktop
+    ++ [
+      "preservation"
+    ]
+  );
 
   flake.nixosModules."${hostname}Configuration" =
     { ... }:
@@ -16,7 +18,6 @@ in
       ];
 
       networking = {
-        hostName = "${hostname}";
         hostId = "888ce8b6";
       };
 

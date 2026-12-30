@@ -14,10 +14,9 @@
         opacity.terminal = 1.0;
         image = "${self}/assets/wall.png";
         fonts = {
-          sizes.terminal = 11;
           monospace = {
-            package = pkgs.nerd-fonts.iosevka-term;
-            name = "IosevkaTerm NFM Medium";
+            package = pkgs.nerd-fonts.caskaydia-mono;
+            name = "Caskaydia Mono Nerd Font Mono";
           };
 
           serif = {
