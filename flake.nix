@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-qbt.url = "github:nixos/nixpkgs/nixos-26.05"; # qbittorrent/libtorremt devs broke something
     nixos-hardware.url = "github:nixos/nixos-hardware/master";
     catppuccin.url = "github:catppuccin/nix";
     flake-file.url = "github:vic/flake-file";

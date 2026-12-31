@@ -20,7 +20,6 @@ in
     { pkgs, ... }:
     {
       networking = {
-         = "${hostname}";
         hostId = "8bf451d1";
       };
 

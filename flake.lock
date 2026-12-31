@@ -524,6 +524,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-qbt": {
+      "locked": {
+        "lastModified": 1798513766,
+        "narHash": "sha256-XiRp5S4htb6nDSnyiYu9oKUSKM9ab2x7zB8jEEf5zdw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "404a3a3e461a61a380b1aea9655c4bf1012e4b01",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
@@ -736,6 +752,7 @@
         "nix-topology": "nix-topology",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-qbt": "nixpkgs-qbt",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "preservation": "preservation",

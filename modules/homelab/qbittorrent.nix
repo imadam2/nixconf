@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 let
   service = "qbittorrent";
   port = 8080;
@@ -16,7 +16,7 @@ in
   };
 
   flake.nixosModules.${service} =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       hl = config.homelab;
     in
@@ -38,6 +38,7 @@ in
 
       services = {
         ${service} = {
+          package = inputs.nixpkgs-qbt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.qbittorrent-nox;
           enable = true;
           openFirewall = true;
           user = "${hl.user}";
@@ -50,19 +51,19 @@ in
                 AddTorrentStopped = false;
                 BTProtocol = "TCP";
                 DHTEnabled = false;
-                DsableAutoTMMByDefault = false;
-                LSDEnabled = false;
+                DisableAutoTMMByDefault = false;
                 GlobalUPSpeedLimit = "0";
-                MaxActiveDownloads = "10";
-                MaxActiveTorrents = "20";
-                MaxActiveUploads = "20";
-                MaxConnections = "800";
-                MaxConnectionsPerTorrent = "200";
-                MaxUploads = "100";
-                MaxUploadsPerTorrent = "20";
+                LSDEnabled = false;
+                MaxActiveDownloads = "7";
+                MaxActiveTorrents = "-1";
+                MaxActiveUploads = "-1";
+                MaxConnections = "300";
+                MaxConnectionsPerTorrent = "60";
+                MaxUploads = "50";
+                MaxUploadsPerTorrent = "8";
                 PeXEnabled = false;
                 Port = torrentPort;
-                QueueingSystemEnabled = false;
+                QueueingSystemEnabled = true;
                 uTPMixedMode = "Proportional";
                 uTPRateLimited = true;
               };
