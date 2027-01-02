@@ -3,11 +3,11 @@ let
   service = "flaresolverr";
 in
 {
-  homelabServices.flaresolverr = {
+  homelabServices.${service} = {
     title = "Flaresolverr";
     description = "Solves Cloudflare captchas";
     category = "Media";
-    repo = "flaresolverr/flaresolverr";
+    repo = "${service}/${service}";
   };
 
   flake.nixosModules.${service} =

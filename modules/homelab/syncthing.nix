@@ -4,11 +4,12 @@ let
   port = 8384;
 in
 {
-  homelabServices.syncthing = {
+  homelabServices.${service} = {
     title = "Syncthing";
     description = "Syncs things";
     dashboard = "Cloud";
     host = "glados";
+    repo = "${service}/${service}";
     inherit port;
   };
 

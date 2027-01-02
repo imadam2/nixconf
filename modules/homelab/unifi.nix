@@ -4,19 +4,19 @@ let
   port = 8443;
 in
 {
-  homelabServices.unifi = {
+  homelabServices.${service} = {
     title = "Unifi Controller";
     description = "Controller for Ubiquiti products";
-    icon = "ubiquiti-unifi";
+    icon = "ubiquiti-${service}";
     dashboard = "Network";
     host = "kurisu";
-    inherit port;
     scheme = "https";
     insecure = true;
+    inherit port;
   };
 
   flake.nixosModules.${service} =
-    { config, ... }:
+    { ... }:
     {
       services = {
         ${service} = {

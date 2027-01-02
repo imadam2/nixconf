@@ -4,12 +4,12 @@ let
   port = 8096;
 in
 {
-  homelabServices.jellyfin = {
+  homelabServices.${service} = {
     title = "Jellyfin";
     description = "The Free Software Media System";
     category = "Media";
     dashboard = "Media";
-    repo = "jellyfin/jellyfin";
+    repo = "${service}/${service}";
     host = "glados";
     inherit port;
   };
@@ -63,13 +63,13 @@ in
 
       nixpkgs.overlays = [
         (final: prev: {
-          jellyfin-web = prev.jellyfin-web.overrideAttrs (
+          "${service}-web" = prev."${service}-web".overrideAttrs (
             finalAttrs: previousAttrs: {
               installPhase = ''
                 runHook preInstall
                 sed -i "s#</head>#<script src=\"configurationpage?name=skip-intro-button.js\"></script></head>#" dist/index.html
                 mkdir -p $out/share
-                cp -a dist $out/share/jellyfin-web
+                cp -a dist $out/share/"${service}-web"
                 runHook postInstall
               '';
             }

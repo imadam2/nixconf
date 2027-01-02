@@ -4,12 +4,12 @@ let
   port = 2283;
 in
 {
-  homelabServices.immich = {
+  homelabServices.${service} = {
     title = "Immich";
     description = "Self-hosted photo and video management";
     category = "Media";
     dashboard = "Media";
-    repo = "immich-app/immich";
+    repo = "${service}-app/${service}";
     host = "glados";
     inherit port;
   };
@@ -20,7 +20,7 @@ in
       hl = config.homelab;
     in
     {
-      systemd.tmpfiles.rules = [ "d ${hl.mediaDir}/${service} 0775 immich ${hl.group} - -" ];
+      systemd.tmpfiles.rules = [ "d ${hl.mediaDir}/${service} 0775 ${service} ${hl.group} - -" ];
 
       users.users."${service}".extraGroups = [
         "video"
@@ -35,7 +35,7 @@ in
       };
 
       sops.secrets = {
-        immich_api = {
+        "${service}_api" = {
           sopsFile = "${self}/secrets/homelab.yaml";
         };
       };

@@ -4,12 +4,12 @@ let
   port = 5055;
 in
 {
-  homelabServices.seerr = {
+  homelabServices.${service} = {
     title = "Seerr";
     description = "Media request and discovery manager";
     category = "Media";
     dashboard = "Media";
-    repo = "seerr-team/seerr";
+    repo = "${service}-team/${service}";
     host = "glados";
     inherit port;
   };

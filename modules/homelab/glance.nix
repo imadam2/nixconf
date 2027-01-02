@@ -13,16 +13,16 @@ let
   ) config.homelabServices;
 in
 {
-  homelabServices.glance = {
+  homelabServices.${service} = {
     title = "Glance";
     description = "Landing page";
-    repo = "glanceapp/glance";
+    repo = "${service}app/${service}";
     host = "kurisu";
     inherit port;
   };
 
   flake.nixosModules.${service} =
-    { config, pkgs, ... }:
+    { config, ... }:
     let
       hl = config.homelab;
 
@@ -39,12 +39,12 @@ in
       ++ lib.filter (r: r != null) (lib.mapAttrsToList (_: s: s.repo) shown);
     in
     {
-      stylix.targets.glance.enable = false;
+      stylix.targets.${service}.enable = false;
 
-      sops.secrets.glance_env.sopsFile = "${self}/secrets/homelab.yaml";
+      sops.secrets."${service}_env".sopsFile = "${self}/secrets/homelab.yaml";
 
       services."${service}" = {
-        environmentFile = config.sops.secrets.glance_env.path;
+        environmentFile = config.sops.secrets."${service}_env".path;
         enable = true;
         openFirewall = true;
         settings = {

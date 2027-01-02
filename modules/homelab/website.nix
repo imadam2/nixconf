@@ -1,11 +1,21 @@
 { self, ... }:
 let
+  service = "website";
   port = 8088;
   root = "/srv/website";
   tunnel = "cc2ee781-28a0-4fe6-a54f-055e18864b02";
 in
 {
-  flake.nixosModules.website =
+  homelabServices.${service} = {
+    title = "imadam.xyz";
+    description = "My website";
+    category = "Cloud";
+    dashboard = "Cloud";
+    host = "kurisu";
+    inherit port;
+  };
+
+  flake.nixosModules.${service} =
     { config, pkgs, ... }:
     {
       services.caddy.virtualHosts.":${toString port}".extraConfig = ''

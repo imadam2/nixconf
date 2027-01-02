@@ -10,7 +10,7 @@ in
     description = "DNS Adblocker";
     icon = "adguard-home";
     dashboard = "Network";
-    repo = "adguardteam/adguardhome";
+    repo = "${service}team/${service}";
     host = "kurisu";
     inherit port;
   };

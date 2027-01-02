@@ -4,10 +4,11 @@ let
   services' = config.homelabServices;
 in
 {
-  homelabServices.caddy = {
+  homelabServices.${service} = {
     title = "Caddy";
     description = "Reverse Proxy";
   };
+
   homelabServices.router = {
     title = "OPNSense";
     icon = "opnsense";
@@ -32,7 +33,7 @@ in
   #    host = "akeno";
   #    port = 3000;
   #  };
-  #
+
   flake.nixosModules.${service} =
     { config, lib, ... }:
     let

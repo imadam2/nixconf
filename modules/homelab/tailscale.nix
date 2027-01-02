@@ -1,16 +1,19 @@
 { self, ... }:
+let
+  service = "tailscale";
+in
 {
-  flake.nixosModules.tailscale =
+  flake.nixosModules.${service} =
     { config, ... }:
     {
       sops.secrets = {
-        tailscale_key = {
+        "${service}_key" = {
           sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 
       services = {
-        tailscale = {
+        ${service} = {
           enable = true;
           authKeyFile = config.sops.secrets.tailscale_key.path;
           openFirewall = true;

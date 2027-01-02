@@ -4,12 +4,12 @@ let
   port = 9696;
 in
 {
-  homelabServices.prowlarr = {
+  homelabServices.${service} = {
     title = "Prowlarr";
     description = "PVR indexer";
     category = "Media";
     dashboard = "Media";
-    repo = "prowlarr/prowlarr";
+    repo = "${service}/${service}";
     host = "glados";
     inherit port;
   };

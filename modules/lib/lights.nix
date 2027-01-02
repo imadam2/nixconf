@@ -19,7 +19,7 @@
               -H "Authorization: Bearer $token" \
               -H "Content-Type: application/json" \
               -d "{\"entity_id\": \"$1\"}" \
-              https://homeassistant.${config.my.domain}/api/services/homeassistant/toggle \
+              https://home-assistant.${config.my.domain}/api/services/homeassistant/toggle \
               || notify-send "Lights" "Couldn't reach Home Assistant"
           '';
         })

@@ -13,7 +13,7 @@ in
       "caddy"
       "cloudflareDns"
       "glance"
-      "homeassistant"
+      "home-assistant"
       "nfs"
       "shareUser"
       "unifi"

@@ -1,14 +1,15 @@
 { ... }:
 let
+  service = "unbound";
   port = 5335;
 in
 {
-  homelabServices.unbound = {
+  homelabServices.${service} = {
     title = "Unbound";
     description = "DNS Resolver";
   };
 
-  flake.nixosModules.unbound =
+  flake.nixosModules.${service} =
     { config, ... }:
     let
       hl = config.homelab;
@@ -24,7 +25,7 @@ in
       };
 
       services = {
-        unbound = {
+        ${service} = {
           enable = true;
           settings = {
             server = {

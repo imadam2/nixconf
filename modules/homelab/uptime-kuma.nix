@@ -4,11 +4,11 @@ let
   port = 3001;
 in
 {
-  homelabServices.uptime-kuma = {
+  homelabServices.${service} = {
     title = "Uptime Kuma";
     description = "Tells me if things are broken";
     dashboard = "Network";
-    repo = "louislam/uptime-kuma";
+    repo = "louislam/${service}";
     host = "kurisu";
     inherit port;
   };

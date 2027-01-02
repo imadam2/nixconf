@@ -4,11 +4,11 @@ let
   port = 8000;
 in
 {
-  homelabServices.vaultwarden = {
+  homelabServices.${service} = {
     title = "Vaultwarden";
     description = "Password manager";
     dashboard = "Cloud";
-    repo = "dani-garcia/vaultwarden";
+    repo = "dani-garcia/${service}";
     host = "kurisu";
     inherit port;
   };

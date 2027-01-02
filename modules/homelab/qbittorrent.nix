@@ -5,12 +5,12 @@ let
   torrentPort = 50000;
 in
 {
-  homelabServices.qbittorrent = {
+  homelabServices.${service} = {
     title = "qBittorrent";
     description = "Torrent client";
     category = "Media";
     dashboard = "Media";
-    repo = "qbittorrent/qbittorrent";
+    repo = "${service}/${service}";
     host = "glados";
     inherit port;
   };
@@ -31,14 +31,14 @@ in
       };
 
       sops.secrets = {
-        qbittorrent_password = {
+        "${service}_password" = {
           sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
 
       services = {
         ${service} = {
-          package = inputs.nixpkgs-qbt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.qbittorrent-nox;
+          package = inputs.nixpkgs-qbt.legacyPackages.${pkgs.stdenv.hostPlatform.system}."${service}-nox";
           enable = true;
           openFirewall = true;
           user = "${hl.user}";

@@ -1,16 +1,15 @@
 { ... }:
 let
-  service = "homeassistant";
-  serviceAlt = "home-assistant";
+  service = "home-assistant";
   port = 8123;
 in
 {
-  homelabServices.homeassistant = {
+  homelabServices.${service} = {
     title = "Home Assistant";
     description = "Home automation";
-    icon = "home-assistant";
+    icon = "${service}";
     dashboard = "Cloud";
-    repo = "home-assistant/core";
+    repo = "${service}/core";
     host = "kurisu";
     inherit port;
   };
@@ -33,9 +32,9 @@ in
       virtualisation.oci-containers = {
         backend = "podman";
         containers.homeassistant = {
-          volumes = [ "${serviceAlt}:/config" ];
+          volumes = [ "${service}:/config" ];
           environment.TZ = "${config.my.timezone}";
-          image = "ghcr.io/${serviceAlt}/${serviceAlt}:stable";
+          image = "ghcr.io/${service}/${service}:stable";
           extraOptions = [
             "--network=host"
             "--device=/dev/ttyUSB0:/dev/ttyUSB0"

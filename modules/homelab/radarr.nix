@@ -4,12 +4,12 @@ let
   port = 7878;
 in
 {
-  homelabServices.radarr = {
+  homelabServices.${service} = {
     title = "Radarr";
     description = "Movie collection manager";
     category = "Media";
     dashboard = "Media";
-    repo = "radarr/radarr";
+    repo = "${service}/${service}";
     host = "glados";
     inherit port;
   };

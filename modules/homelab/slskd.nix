@@ -5,12 +5,12 @@ let
   ports = 5031;
 in
 {
-  homelabServices.slskd = {
+  homelabServices.${service} = {
     title = "Slskd";
     description = "Web-based Soulseek client";
     category = "Media";
     dashboard = "Media";
-    repo = "slskd/slskd";
+    repo = "${service}/${service}";
     host = "glados";
     inherit port;
   };
@@ -33,7 +33,7 @@ in
       };
 
       sops.secrets = {
-        slskd = {
+        ${service} = {
           sopsFile = "${self}/secrets/homelab.yaml";
         };
       };
@@ -44,7 +44,7 @@ in
           domain = "${service}.${hl.domain}";
           user = hl.user;
           group = hl.group;
-          environmentFile = "${config.sops.secrets.slskd.path}";
+          environmentFile = "${config.sops.secrets.${service}.path}";
           settings = {
             shares.directories = [
               "${hl.mediaDir}/Music/share"
