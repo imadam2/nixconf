@@ -6,7 +6,6 @@
       services = {
         dbus.enable = true;
         fwupd.enable = true;
-        gvfs.enable = true;
         upower.enable = true;
         mullvad-vpn = {
           enable = true;

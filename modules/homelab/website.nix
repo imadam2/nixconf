@@ -8,6 +8,8 @@ in
 {
   homelabServices.${service} = {
     title = "imadam.xyz";
+    url = "https://imadam.xyz";
+    icon = "caddy";
     description = "My website";
     category = "Cloud";
     dashboard = "Cloud";

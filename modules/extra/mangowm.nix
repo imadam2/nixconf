@@ -81,6 +81,7 @@
           xkb_rules_options = "ctrl:nocaps";
 
           exec_once = [
+            "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_RUNTIME_DIR"
             "easyeffects &"
             "mullvad-vpn &"
             "noctalia &"

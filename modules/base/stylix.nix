@@ -7,6 +7,15 @@
         inputs.stylix.nixosModules.stylix
       ];
 
+      home-manager.sharedModules = [
+        (
+          { ... }:
+          {
+            stylix.targets.xresources.enable = false;
+          }
+        )
+      ];
+
       stylix = {
         enable = true;
         base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";

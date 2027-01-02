@@ -9,6 +9,7 @@
         displayManager = {
           ly = {
             enable = true;
+            settings.session_log = ".local/state/ly-session.log";
           };
         };
       };
@@ -52,11 +53,20 @@
     };
 
   flake.homeModules.desktop =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       imports = [
         inputs.xdp-termfilepickers.homeManagerModules.default
       ];
+
+      gtk.gtk2.enable = false;
+      xresources.path = "${config.xdg.configHome}/X11/Xresources";
+      home.pointerCursor.dotIcons.enable = lib.mkForce false;
 
       services.xdg-desktop-portal-termfilepickers =
         let
@@ -89,7 +99,10 @@
       };
 
       home = {
-        pointerCursor.enable = true;
+        pointerCursor = {
+          enable = true;
+          x11.enable = lib.mkForce false;
+        };
       };
 
       gtk.iconTheme = {

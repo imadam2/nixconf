@@ -64,6 +64,7 @@
           options = "--delete-older-than 14d";
         };
         settings = {
+          use-xdg-base-directories = true;
           auto-optimise-store = true;
           trusted-users = [
             "@wheel"
@@ -139,22 +140,37 @@
         };
       };
 
-      environment.systemPackages = with pkgs; [
-        bc
-        curl
-        dix
-        dust
-        dysk
-        gdu
-        just
-        killall
-        neovim
-        nh
-        p7zip
-        sops
-        unrar
-        unzip
-        wget
-      ];
+      environment = {
+        systemPackages = with pkgs; [
+          bc
+          curl
+          dix
+          dust
+          dysk
+          gdu
+          just
+          killall
+          neovim
+          nh
+          p7zip
+          sops
+          unrar
+          unzip
+          wget
+        ];
+        sessionVariables = {
+          ANDROID_USER_HOME = "$HOME/.local/share/android";
+          CARGO_HOME = "$HOME/.local/share/cargo";
+          GNUPGHOME = "$HOME/.local/share/gnupg";
+          HISTFILE = "$HOME/.local/state/bash_history";
+          MOZ_LEGACY_PROFILES = "0";
+          NODE_REPL_HISTORY = "$HOME/.local/state/node_history";
+          NSS_DEFAULT_DB_DIR = "$HOME/.local/share/pki/nssdb";
+          WGETRC = "$HOME/.config/wget/wgetrc";
+          WINEPREFIX = "$HOME/.local/share/wine";
+          XCOMPOSECACHE = "$HOME/.cache/xcompose";
+          _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=$HOME/.config/java";
+        };
+      };
     };
 }

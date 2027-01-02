@@ -4,7 +4,6 @@
     { pkgs, ... }:
     {
       programs.fish.enable = true;
-      services.gvfs.enable = true;
 
       environment.systemPackages = with pkgs; [
         btop
@@ -12,7 +11,6 @@
         fd
         fuse
         glib
-        gvfs
         jq
         ripgrep
       ];
@@ -23,6 +21,7 @@
     {
       programs = {
         bat.enable = true;
+        man.enable = false;
 
         direnv = {
           enable = true;
@@ -55,11 +54,9 @@
           enable = true;
           enableFishIntegration = true;
           shellWrapperName = "y";
-          initLua = ''require("gvfs"):setup()'';
           plugins = with pkgs.yaziPlugins; {
             compress.package = compress;
             convert.package = convert;
-            gvfs.package = gvfs;
             zoom.package = zoom;
           };
           theme = {
@@ -85,117 +82,6 @@
               on = "W";
               run = "shell -- noctalia msg wallpaper-set %h";
               desc = "Set hovered image as wallpaper";
-            }
-            {
-              run = "plugin gvfs -- select-then-mount";
-              on = [
-                "M"
-                "m"
-              ];
-            }
-            {
-              on = [
-                "M"
-                "j"
-              ];
-              run = "plugin gvfs -- select-then-mount --jump";
-              desc = "Select device to mount and jump to its mount point";
-            }
-            {
-              on = [
-                "M"
-                "R"
-              ];
-              run = "plugin gvfs -- remount-current-cwd-device";
-              desc = "Remount device under cwd";
-            }
-            {
-              on = [
-                "M"
-                "u"
-              ];
-              run = "plugin gvfs -- select-then-unmount";
-              desc = "Select device then unmount";
-            }
-            {
-              on = [
-                "M"
-                "U"
-              ];
-              run = "plugin gvfs -- select-then-unmount --eject";
-              desc = "Select device then eject";
-            }
-            {
-              on = [
-                "M"
-                "F"
-              ];
-              run = "plugin gvfs -- select-then-unmount --eject --force";
-              desc = "Select device then force to eject/unmount";
-            }
-            {
-              on = [
-                "M"
-                "a"
-              ];
-              run = "plugin gvfs -- add-mount";
-              desc = "Add a GVFS mount URI";
-            }
-            {
-              on = [
-                "M"
-                "e"
-              ];
-              run = "plugin gvfs -- edit-mount";
-              desc = "Edit a GVFS mount URI";
-            }
-            {
-              on = [
-                "M"
-                "r"
-              ];
-              run = "plugin gvfs -- remove-mount";
-              desc = "Remove a GVFS mount URI";
-            }
-            {
-              on = [
-                "g"
-                "m"
-              ];
-              run = "plugin gvfs -- jump-to-device";
-              desc = "Select device then jump to its mount point";
-            }
-            {
-              on = [
-                "g"
-                "M"
-              ];
-              run = "plugin gvfs -- jump-to-device --automount";
-              desc = "Automount then select device to jump to its mount point";
-            }
-            {
-              on = [
-                "`"
-                "`"
-              ];
-              run = "plugin gvfs -- jump-back-prev-cwd";
-              desc = "Jump back to the position before jumped to device";
-            }
-            {
-              on = [
-                "M"
-                "t"
-              ];
-              run = "plugin gvfs -- automount-when-cd";
-              desc = "Enable automount when cd to device under cwd";
-            }
-            {
-              on = [
-                "M"
-                "T"
-              ];
-              run = "plugin gvfs -- automount-when-cd --disabled";
-              desc = "Disable automount when cd to device under cwd";
             }
             {
               on = [
